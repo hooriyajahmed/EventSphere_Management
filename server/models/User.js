@@ -7,8 +7,8 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ["admin", "exhibitor", "attendee"], default: "attendee" },
-    resetOTP: String,
-    resetOTPExpire: Date,
+    resetOTP: { type: String, select: false },
+    resetOTPExpire: { type: Date, select: false },
   },
   { timestamps: true }
 );

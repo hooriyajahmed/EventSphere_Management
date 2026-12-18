@@ -3,13 +3,35 @@ const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
 const sendEmail = require("../utils/sendEmail");
 
+// Email ko hamesha ek format me (chhota, bagair space ke)
+const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+
+// Strong password: kam az kam 8 characters, 1 letter aur 1 number
+const isStrongPassword = (password) =>
+  typeof password === "string" && /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password);
+
+const PASSWORD_MESSAGE = "Password must be at least 8 characters and include a letter and a number";
+
+// .env wali admin emails ki list (chhoti, bagair space ke)
+const getAdminEmails = () =>
+  (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+    // console.log("Admin emails:", getAdminEmails()); test krne ke liye
+
 // ---------- REGISTER ----------
 exports.register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, password, role } = req.body;
+    const email = normalizeEmail(req.body.email);
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Name, email and password are required" });
+    }
+
+    if (!isStrongPassword(password)) {
+      return res.status(400).json({ message: PASSWORD_MESSAGE });
     }
 
     const exists = await User.findOne({ email });
@@ -17,9 +39,15 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "Email already registered" });
     }
 
-    // Admin koi khud nahi ban sakta, sirf yeh 2 role allowed hain
-    const allowedRoles = ["attendee", "exhibitor"];
-    const userRole = allowedRoles.includes(role) ? role : "attendee";
+    // Role tay karna:
+    // 1) email admin list me hai to admin
+    // 2) warna sirf attendee ya exhibitor (admin bheja bhi to ignore)
+    let userRole;
+    if (getAdminEmails().includes(email)) {
+      userRole = "admin";
+    } else {
+      userRole = ["attendee", "exhibitor"].includes(role) ? role : "attendee";
+    }
 
     const user = await User.create({ name, email, password, role: userRole });
 
@@ -32,11 +60,11 @@ exports.register = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
 // ---------- LOGIN ----------
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { password } = req.body;
+    const email = normalizeEmail(req.body.email);
 
     if (!email || !password) {
       return res.status(400).json({ message: "Email and password are required" });
@@ -61,17 +89,26 @@ exports.login = async (req, res) => {
 // ---------- FORGOT PASSWORD ----------
 exports.forgotPassword = async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = normalizeEmail(req.body.email);
 
-    const user = await User.findOne({ email });
+    // resetOTPExpire select:false hai, cooldown check ke liye manga rahe hain
+    const user = await User.findOne({ email }).select("+resetOTPExpire");
     if (!user) {
       return res.status(404).json({ message: "No user found with this email" });
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    // Cooldown: OTP 10 minute ka hai, agar 9 minute se zyada bacha hai
+    // to matlab 1 minute se kam pehle bheja tha
+    if (user.resetOTPExpire && user.resetOTPExpire.getTime() - Date.now() > 9 * 60 * 1000) {
+      return res.status(429).json({ message: "Please wait a minute before requesting another OTP" });
+    }
 
+    // crypto.randomInt Math.random se zyada secure hai
+    const otp = crypto.randomInt(100000, 1000000).toString();
+
+    // Naya OTP save hone se purana khud invalid ho jata hai
     user.resetOTP = crypto.createHash("sha256").update(otp).digest("hex");
-    user.resetOTPExpire = Date.now() + 10 * 60 * 1000; // 10 minute
+    user.resetOTPExpire = Date.now() + 10 * 60 * 1000;
     await user.save();
 
     await sendEmail(
@@ -89,19 +126,24 @@ exports.forgotPassword = async (req, res) => {
 // ---------- RESET PASSWORD ----------
 exports.resetPassword = async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const { otp, newPassword } = req.body;
+    const email = normalizeEmail(req.body.email);
 
     if (!email || !otp || !newPassword) {
       return res.status(400).json({ message: "Email, OTP and new password are required" });
     }
 
-    const hashedOTP = crypto.createHash("sha256").update(otp).digest("hex");
+    if (!isStrongPassword(newPassword)) {
+      return res.status(400).json({ message: PASSWORD_MESSAGE });
+    }
+
+    const hashedOTP = crypto.createHash("sha256").update(String(otp)).digest("hex");
 
     const user = await User.findOne({
       email,
       resetOTP: hashedOTP,
       resetOTPExpire: { $gt: Date.now() },
-    });
+    }).select("+resetOTP +resetOTPExpire");
 
     if (!user) {
       return res.status(400).json({ message: "Invalid or expired OTP" });
@@ -122,13 +164,5 @@ exports.resetPassword = async (req, res) => {
 exports.getMe = async (req, res) => {
   const { _id, name, email, role, createdAt } = req.user;
 
-  res.json({
-    user: {
-      id: _id,
-      name,
-      email,
-      role,
-      createdAt
-    }
-  });
+  res.json({ user: { id: _id, name, email, role, createdAt } });
 };

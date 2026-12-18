@@ -1,14 +1,14 @@
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-mongoose.connect(process.env.DB_URL);
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.DB_URL);
+    console.log("MongoDB is Connected");
+  } catch (error) {
+    console.log("MongoDB is not Connected:", error.message);
+    process.exit(1); // DB nahi to server band
+  }
+};
 
-mongoose.connection.on("connected", () => {
-  console.log("MongoDB is Connected");
-});
-
-mongoose.connection.on("error", (error) => {
-  console.log("MongoDB is not Connected", error);
-});
-
-module.exports = mongoose;
+module.exports = connectDB;
