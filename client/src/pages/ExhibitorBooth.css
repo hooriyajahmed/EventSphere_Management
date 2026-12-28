@@ -1,0 +1,197 @@
+.booth-page {
+  width: 100%;
+  padding: 10px 0;
+}
+
+.booth-page h1 {
+  font-size: 22px;
+  color: #2d0b4e;
+  margin-bottom: 4px;
+}
+
+.booth-sub {
+  font-size: 13px;
+  color: #6a6478;
+  margin-bottom: 16px;
+}
+
+.booth-msg {
+  background: #e7f9ef;
+  color: #0e9f6e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Layout */
+.booth-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.booth-box {
+  background: #fff;
+  border: 1px solid #eee8fa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.booth-box.full {
+  width: 100%;
+}
+
+.booth-box h2 {
+  font-size: 15px;
+  color: #4b1170;
+  margin-bottom: 12px;
+}
+
+/* Floor plan */
+.legend {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.booth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.booth-btn {
+  padding: 12px 6px;
+  border-radius: 8px;
+  border: 1px solid #ddd2f0;
+  background: #f3e8ff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #4b1170;
+}
+
+.booth-btn strong {
+  font-size: 13px;
+}
+
+.booth-btn.available {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.booth-btn.reserved {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.booth-btn.occupied {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+  cursor: not-allowed;
+}
+
+.booth-btn.selected {
+  outline: 3px solid #b026ff;
+}
+
+.entrance {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b1170;
+  margin-top: 12px;
+}
+
+/* Selected booth */
+.selected-box {
+  background: #faf7ff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.selected-box h3 {
+  font-size: 16px;
+  color: #4b1170;
+  margin-bottom: 6px;
+}
+
+.selected-box p {
+  font-size: 13px;
+  color: #444;
+  margin: 3px 0;
+}
+
+.features {
+  list-style: none;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.features li {
+  margin: 5px 0;
+}
+
+.reserve-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #ff2e9a, #b026ff);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Form */
+.booth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booth-box label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.booth-box textarea {
+  padding: 10px;
+  border: 1px solid #e0d8f0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.save-btn {
+  align-self: flex-end;
+  background: linear-gradient(90deg, #ff2e9a, #b026ff);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .booth-layout {
+    grid-template-columns: 1fr;
+  }
+}

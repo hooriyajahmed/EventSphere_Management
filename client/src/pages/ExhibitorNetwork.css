@@ -1,0 +1,81 @@
+.network-grid-full {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.ex-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid #eee8fa;
+  box-shadow: 0 4px 14px rgba(75, 17, 112, 0.04);
+  text-align: center;
+}
+
+.ex-logo {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.ex-logo.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.ex-logo.green { background: linear-gradient(135deg, #22c55e, #15803d); }
+.ex-logo.pink { background: linear-gradient(135deg, #ec4899, #be185d); }
+.ex-logo.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+.ex-card h3 {
+  font-size: 16px;
+  color: #2d0b4e;
+  margin-bottom: 4px;
+}
+
+.ex-booth {
+  display: inline-block;
+  background: #f3e8ff;
+  color: #7c3aed;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.ex-category {
+  font-size: 12.5px;
+  color: #6a6478;
+  margin-bottom: 14px;
+}
+
+.ex-btn {
+  background: linear-gradient(90deg, #ff2e9a, #b026ff);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.ex-contact-box {
+  background: #faf7ff;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #f0e9fa;
+}
+
+.ex-contact-box p {
+  font-size: 12px;
+  color: #2d0b4e;
+  margin-bottom: 8px;
+  word-break: break-all;
+}

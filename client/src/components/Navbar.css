@@ -1,0 +1,179 @@
+/* Wrapper */
+.nav-wrapper {
+  width: 100%;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Top Strip ===== */
+.nav-topbar {
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  color: #fff;
+  font-size: 12.5px;
+  padding: 9px 0;
+}
+
+.nav-topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-top-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 12.5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Main Navbar ===== */
+.nav-main {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ede9fe;
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-main-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.nav-logo-mark {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+}
+
+.nav-logo h2 {
+  font-size: 18px;
+  color: #2e1065;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.nav-logo p {
+  font-size: 10.5px;
+  color: #6b7280;
+}
+
+/* Menu */
+.nav-menu {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-menu button {
+  color: #4b5563;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-menu button:hover {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.nav-menu .nav-active {
+  background: linear-gradient(90deg, #a855f7, #db2777);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+}
+
+/* CTA */
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3e8ff;
+  color: #6d28d9;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-login {
+  color: #4c1d95;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-register {
+  background: linear-gradient(90deg, #a855f7, #db2777);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+  transition: 0.2s;
+}
+
+.nav-register:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .nav-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-topbar-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  .nav-login {
+    display: none;
+  }
+}

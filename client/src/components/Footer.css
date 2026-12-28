@@ -1,0 +1,251 @@
+/* ================= FOOTER WRAPPER ================= */
+.ft-wrapper {
+  background: radial-gradient(circle at top right, #240755 0%, #160430 60%, #0f0224 100%);
+  color: #c4b5fd;
+  padding: 64px 0 0;
+  margin-top: 60px;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top glow line */
+.ft-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+  opacity: 0.7;
+}
+
+.ft-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ================= GRID LAYOUT ================= */
+.ft-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+/* ================= BRAND COLUMN ================= */
+.ft-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.ft-logo-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+  flex-shrink: 0;
+}
+
+.ft-brand h3 {
+  font-size: 20px;
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
+}
+
+.ft-brand p {
+  font-size: 11.5px;
+  color: #a78bfa;
+  letter-spacing: 0.5px;
+}
+
+.ft-about-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a78bfa;
+  margin-bottom: 20px;
+  max-width: 300px;
+}
+
+/* Socials */
+.ft-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.ft-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ft-social-btn:hover {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+}
+
+/* ================= LINK COLUMNS ================= */
+.ft-col h4 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.ft-col h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  border-radius: 2px;
+}
+
+.ft-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ft-col ul li {
+  margin-bottom: 12px;
+}
+
+.ft-col ul li button {
+  color: #c4b5fd;
+  font-size: 13.5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ft-col ul li button:hover {
+  color: #f9a8d4;
+  transform: translateX(4px);
+}
+
+/* ================= CONTACT COLUMN ================= */
+.ft-contact li {
+  color: #c4b5fd;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.ft-contact-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ================= BOTTOM BAR ================= */
+.ft-bottom {
+  border-top: 1px solid rgba(196, 181, 253, 0.12);
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #a78bfa;
+}
+
+.ft-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-bottom-links button {
+  color: #a78bfa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: color 0.2s;
+}
+
+.ft-bottom-links button:hover {
+  color: #f9a8d4;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 950px) {
+  .ft-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .ft-brand-col {
+    grid-column: span 2;
+  }
+  .ft-about-text {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .ft-wrapper {
+    padding: 48px 0 0;
+  }
+  .ft-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+  .ft-brand-col {
+    grid-column: span 1;
+  }
+  .ft-bottom {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}
