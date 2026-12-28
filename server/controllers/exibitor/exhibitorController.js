@@ -1,105 +1,86 @@
-
 const Exhibitor = require("../../models/Exhibitor");
 
-// CREATE EXHIBITOR
 const createExhibitor = async (req, res) => {
     try {
         const data = await Exhibitor.create(req.body);
-
-        res.status(201).json({
-            message: "Exhibitor Created Successfully",
-            data: data
-        });
+        res.status(201).json({ message: "Exhibitor Created Successfully", data });
     } catch (error) {
-        res.status(500).json({
-            message: error.message
-        });
+        res.status(500).json({ message: error.message });
     }
 };
 
-// FETCH ALL EXHIBITORS
 const getAllExhibitors = async (req, res) => {
     try {
         const data = await Exhibitor.find();
-
         res.status(200).json(data);
     } catch (error) {
-        res.status(500).json({
-            message: error.message
-        });
+        res.status(500).json({ message: error.message });
     }
 };
 
-// FETCH SINGLE EXHIBITOR
 const getSingleExhibitor = async (req, res) => {
     try {
         const data = await Exhibitor.findById(req.params.id);
+        if (!data) return res.status(404).json({ message: "Exhibitor Not Found" });
 
-        if (!data) {
-            return res.status(404).json({
-                message: "Exhibitor Not Found"
-            });
+        if (req.user.role === "exhibitor" && String(data.user) !== String(req.user._id)) {
+            return res.status(403).json({ message: "Not authorized to view this exhibitor" });
         }
 
         res.status(200).json(data);
     } catch (error) {
-        res.status(500).json({
-            message: error.message
-        });
+        res.status(500).json({ message: error.message });
     }
 };
 
-// UPDATE EXHIBITOR
 const updateExhibitor = async (req, res) => {
     try {
-        const data = await Exhibitor.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            { new: true, runValidators: true }
-        );
-
-        if (!data) {
-            return res.status(404).json({
-                message: "Exhibitor Not Found"
-            });
-        }
-
-        res.status(200).json({
-            message: "Exhibitor Updated Successfully",
-            data: data
+        const data = await Exhibitor.findByIdAndUpdate(req.params.id, req.body, {
+            new: true, runValidators: true,
         });
+        if (!data) return res.status(404).json({ message: "Exhibitor Not Found" });
+        res.status(200).json({ message: "Exhibitor Updated Successfully", data });
     } catch (error) {
-        res.status(500).json({
-            message: error.message
-        });
+        res.status(500).json({ message: error.message });
     }
 };
 
-// DELETE EXHIBITOR
 const deleteExhibitor = async (req, res) => {
     try {
         const data = await Exhibitor.findByIdAndDelete(req.params.id);
-
-        if (!data) {
-            return res.status(404).json({
-                message: "Exhibitor Not Found"
-            });
-        }
-
-        res.status(200).json({
-            message: "Exhibitor Deleted Successfully"
-        });
+        if (!data) return res.status(404).json({ message: "Exhibitor Not Found" });
+        res.status(200).json({ message: "Exhibitor Deleted Successfully" });
     } catch (error) {
-        res.status(500).json({
-            message: error.message
-        });
+        res.status(500).json({ message: error.message });
+    }
+};
+
+// ---------- EXHIBITOR SELF ----------
+const getMyExhibitor = async (req, res) => {
+    try {
+        const data = await Exhibitor.findOne({ user: req.user._id })
+            .populate("user", "name email role");
+        if (!data) return res.status(404).json({ message: "Exhibitor profile not found" });
+        res.status(200).json(data);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+const updateMyExhibitor = async (req, res) => {
+    try {
+        const data = await Exhibitor.findOneAndUpdate(
+            { user: req.user._id }, req.body, { new: true, runValidators: true }
+        );
+        if (!data) return res.status(404).json({ message: "Exhibitor profile not found" });
+        res.status(200).json({ message: "Exhibitor Updated Successfully", data });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
     }
 };
 
 module.exports = {
-    createExhibitor,
-    getAllExhibitors,
-    getSingleExhibitor,
-    updateExhibitor,
-    deleteExhibitor
+    createExhibitor, getAllExhibitors, getSingleExhibitor,
+    updateExhibitor, deleteExhibitor,
+    getMyExhibitor, updateMyExhibitor
 };

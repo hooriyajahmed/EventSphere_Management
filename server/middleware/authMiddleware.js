@@ -28,14 +28,18 @@ const protect = async (req, res, next) => {
   }
 };
 
-// 2) Role check
-const authorizeRoles = (...roles) => {
+// 2) Role check — protect ke BAAD lagao
+const authorize = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ message: "Access denied for your role" });
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({
+        message: `Access denied. Only ${roles.join(", ")} can perform this action`
+      });
     }
     next();
   };
 };
 
-module.exports = { protect, authorizeRoles };
+const authorizeRoles = authorize;
+
+module.exports = { protect, authorize, authorizeRoles };

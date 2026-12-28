@@ -1,24 +1,21 @@
 const crypto = require("crypto");
 const User = require("../models/User");
+const Exhibitor = require("../models/Exhibitor");
 const generateToken = require("../utils/generateToken");
 const sendEmail = require("../utils/sendEmail");
 
-// Email ko hamesha ek format me (chhota, bagair space ke)
 const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
 
-// Strong password: kam az kam 8 characters, 1 letter aur 1 number
 const isStrongPassword = (password) =>
   typeof password === "string" && /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password);
 
 const PASSWORD_MESSAGE = "Password must be at least 8 characters and include a letter and a number";
 
-// .env wali admin emails ki list (chhoti, bagair space ke)
 const getAdminEmails = () =>
   (process.env.ADMIN_EMAILS || "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-    // console.log("Admin emails:", getAdminEmails()); test krne ke liye
 
 // ---------- REGISTER ----------
 exports.register = async (req, res) => {
@@ -39,9 +36,6 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "Email already registered" });
     }
 
-    // Role tay karna:
-    // 1) email admin list me hai to admin
-    // 2) warna sirf attendee ya exhibitor (admin bheja bhi to ignore)
     let userRole;
     if (getAdminEmails().includes(email)) {
       userRole = "admin";
@@ -49,17 +43,48 @@ exports.register = async (req, res) => {
       userRole = ["attendee", "exhibitor"].includes(role) ? role : "attendee";
     }
 
+    if (userRole === "exhibitor") {
+      const { companyName, phone } = req.body;
+      if (!companyName || !phone) {
+        return res.status(400).json({
+          message: "companyName and phone are required for exhibitor registration",
+        });
+      }
+    }
+
     const user = await User.create({ name, email, password, role: userRole });
+
+    let exhibitor = null;
+    if (userRole === "exhibitor") {
+      const { companyName, phone, description, products, logo } = req.body;
+      exhibitor = await Exhibitor.create({
+        user: user._id,
+        companyName,
+        email,
+        phone,
+        description,
+        products,
+        logo,
+      });
+    }
 
     res.status(201).json({
       message: "Registration successful",
       token: generateToken(user._id, user.role),
       user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      ...(exhibitor && {
+        exhibitor: {
+          id: exhibitor._id,
+          companyName: exhibitor.companyName,
+          status: exhibitor.status,
+        },
+      }),
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
+
 // ---------- LOGIN ----------
 exports.login = async (req, res) => {
   try {
@@ -76,10 +101,24 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
+    let exhibitor = null;
+    if (user.role === "exhibitor") {
+      exhibitor = await Exhibitor.findOne({ user: user._id }).select(
+        "companyName status"
+      );
+    }
+
     res.json({
       message: "Login successful",
       token: generateToken(user._id, user.role),
       user: { id: user._id, name: user.name, email: user.email, role: user.role },
+      ...(exhibitor && {
+        exhibitor: {
+          id: exhibitor._id,
+          companyName: exhibitor.companyName,
+          status: exhibitor.status,
+        },
+      }),
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -91,31 +130,33 @@ exports.forgotPassword = async (req, res) => {
   try {
     const email = normalizeEmail(req.body.email);
 
-    // resetOTPExpire select:false hai, cooldown check ke liye manga rahe hain
     const user = await User.findOne({ email }).select("+resetOTPExpire");
     if (!user) {
       return res.status(404).json({ message: "No user found with this email" });
     }
 
-    // Cooldown: OTP 10 minute ka hai, agar 9 minute se zyada bacha hai
-    // to matlab 1 minute se kam pehle bheja tha
     if (user.resetOTPExpire && user.resetOTPExpire.getTime() - Date.now() > 9 * 60 * 1000) {
       return res.status(429).json({ message: "Please wait a minute before requesting another OTP" });
     }
 
-    // crypto.randomInt Math.random se zyada secure hai
     const otp = crypto.randomInt(100000, 1000000).toString();
 
-    // Naya OTP save hone se purana khud invalid ho jata hai
     user.resetOTP = crypto.createHash("sha256").update(otp).digest("hex");
     user.resetOTPExpire = Date.now() + 10 * 60 * 1000;
     await user.save();
 
     await sendEmail(
-      user.email,
-      "EventSphere Password Reset OTP",
-      `Your OTP is ${otp}. It will expire in 10 minutes.`
-    );
+  user.email,
+  "EventSphere Password Reset OTP",
+  `EventSphere Verification Code
+
+Your verification code is: ${otp}
+
+This code was requested for password reset on EventSphere.
+If you did not request this, please ignore this email.
+
+EventSphere Team`
+);
 
     res.json({ message: "OTP sent to your email" });
   } catch (error) {
@@ -164,5 +205,25 @@ exports.resetPassword = async (req, res) => {
 exports.getMe = async (req, res) => {
   const { _id, name, email, role, createdAt } = req.user;
 
-  res.json({ user: { id: _id, name, email, role, createdAt } });
+  const payload = { user: { id: _id, name, email, role, createdAt } };
+
+  if (role === "exhibitor") {
+    const exhibitor = await Exhibitor.findOne({ user: _id }).select(
+      "companyName phone description products logo status"
+    );
+
+    if (exhibitor) {
+      payload.exhibitor = {
+        id: exhibitor._id,
+        companyName: exhibitor.companyName,
+        phone: exhibitor.phone,
+        description: exhibitor.description,
+        products: exhibitor.products,
+        logo: exhibitor.logo,
+        status: exhibitor.status,
+      };
+    }
+  }
+
+  res.json(payload);
 };
