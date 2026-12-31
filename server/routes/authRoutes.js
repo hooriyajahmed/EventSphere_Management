@@ -19,4 +19,12 @@ router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
 router.get("/me", protect, getMe);
 
+// Exhibitor ke separate routes
+router.post("/exhibitor/register", register);
+router.post("/exhibitor/login", login);
+router.post("/exhibitor/forgot-password", forgotPassword);
+router.post("/exhibitor/reset-password", resetPassword);
+router.get("/exhibitor/me", protect, getMe);
+
+
 module.exports = router;

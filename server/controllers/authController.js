@@ -54,10 +54,15 @@ exports.register = async (req, res) => {
 
     const user = await User.create({ name, email, password, role: userRole });
 
-    let exhibitor = null;
-    if (userRole === "exhibitor") {
-      const { companyName, phone, description, products, logo } = req.body;
-      exhibitor = await Exhibitor.create({
+let exhibitor = null;
+
+if (userRole === "exhibitor") {
+  const { companyName, phone, description, products, logo } = req.body;
+
+  exhibitor = await Exhibitor.findOneAndUpdate(
+    { email },
+    {
+      $set: {
         user: user._id,
         companyName,
         email,
@@ -65,8 +70,16 @@ exports.register = async (req, res) => {
         description,
         products,
         logo,
-      });
+      },
+    },
+    {
+      new: true,
+      upsert: true,
+      runValidators: true,
+      setDefaultsOnInsert: true,
     }
+  );
+}
 
     res.status(201).json({
       message: "Registration successful",
@@ -101,13 +114,15 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
-    let exhibitor = null;
-    if (user.role === "exhibitor") {
-      exhibitor = await Exhibitor.findOne({ user: user._id }).select(
-        "companyName status"
-      );
-    }
+   let exhibitor = null;
 
+if (user.role === "exhibitor") {
+  exhibitor = await Exhibitor.findOneAndUpdate(
+    { email: user.email },
+    { $set: { user: user._id } },
+    { new: true }
+  ).select("companyName status");
+}
     res.json({
       message: "Login successful",
       token: generateToken(user._id, user.role),
@@ -203,27 +218,36 @@ exports.resetPassword = async (req, res) => {
 
 // ---------- MY PROFILE ----------
 exports.getMe = async (req, res) => {
-  const { _id, name, email, role, createdAt } = req.user;
+  try {
+    const { _id, name, email, role, createdAt } = req.user;
 
-  const payload = { user: { id: _id, name, email, role, createdAt } };
+    const payload = {
+      user: { id: _id, name, email, role, createdAt }
+    };
 
-  if (role === "exhibitor") {
-    const exhibitor = await Exhibitor.findOne({ user: _id }).select(
-      "companyName phone description products logo status"
-    );
+    if (role === "exhibitor") {
+      const exhibitor = await Exhibitor.findOneAndUpdate(
+        { email },
+        { $set: { user: _id } },
+        { new: true }
+      ).select("companyName phone description products logo status");
 
-    if (exhibitor) {
-      payload.exhibitor = {
-        id: exhibitor._id,
-        companyName: exhibitor.companyName,
-        phone: exhibitor.phone,
-        description: exhibitor.description,
-        products: exhibitor.products,
-        logo: exhibitor.logo,
-        status: exhibitor.status,
-      };
+      if (exhibitor) {
+        payload.exhibitor = {
+          id: exhibitor._id,
+          companyName: exhibitor.companyName,
+          phone: exhibitor.phone,
+          description: exhibitor.description,
+          products: exhibitor.products,
+          logo: exhibitor.logo,
+          status: exhibitor.status,
+        };
+      }
     }
-  }
 
-  res.json(payload);
+    res.json(payload);
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

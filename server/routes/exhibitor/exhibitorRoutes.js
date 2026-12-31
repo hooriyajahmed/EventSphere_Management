@@ -1,14 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const Message = require("../../models/Message");
-const Exhibitor = require("../../models/Exhibitor");
-
-
 const { protect, authorize } = require("../../middleware/authMiddleware");
 
 // ---------- Exhibitor controllers ----------
 const {
-    createExhibitor, getAllExhibitors, getSingleExhibitor,
+    registerExhibitor,createExhibitor, getAllExhibitors, getSingleExhibitor,
     updateExhibitor, deleteExhibitor,
     getMyExhibitor, updateMyExhibitor
 } = require("../../controllers/exibitor/exhibitorController");
@@ -33,13 +29,14 @@ const {
 } = require("../../controllers/exibitor/messageController");
 
 // ==================================================
-// EXHIBITOR SELF (token se)
+// 1. EXHIBITOR SELF (token se)
 // ==================================================
+router.post("/register", registerExhibitor);
 router.get("/me", protect, authorize("exhibitor"), getMyExhibitor);
 router.put("/me", protect, authorize("exhibitor"), updateMyExhibitor);
 
 // ==================================================
-// BOOTHS
+// 2. BOOTHS
 // ==================================================
 // Admin — booth create/update/delete
 router.post("/booths", protect, authorize("admin"), createBooth);
@@ -51,7 +48,7 @@ router.get("/booths", protect, authorize("admin", "exhibitor"), getAllBooths);
 router.get("/booths/:id", protect, authorize("admin", "exhibitor"), getSingleBooth);
 
 // ==================================================
-// BOOKINGS
+// 3. BOOKINGS
 // ==================================================
 // Exhibitor — apni booking banao, apni bookings dekho
 router.post("/bookings", protect, authorize("exhibitor"), createBooking);
@@ -66,7 +63,7 @@ router.put("/bookings/:id", protect, authorize("admin"), updateBooking);
 router.delete("/bookings/:id", protect, authorize("admin"), deleteBooking);
 
 // ==================================================
-// MESSAGES
+// 4. MESSAGES
 // ==================================================
 // Exhibitor + Admin — message banao
 router.post("/messages", protect, authorize("exhibitor", "admin"), createMessage);
@@ -74,6 +71,9 @@ router.post("/messages", protect, authorize("exhibitor", "admin"), createMessage
 // Exhibitor — apne messages dekho (PEHLE — /messages/:id se pehle)
 router.get("/messages/my", protect, authorize("exhibitor"), async (req, res) => {
   try {
+    const Exhibitor = require("../../models/Exhibitor");
+    const Message = require("../../models/Message");
+
     const exhibitor = await Exhibitor.findOne({ user: req.user._id });
     if (!exhibitor) return res.status(404).json({ message: "Exhibitor profile not found" });
 
@@ -95,7 +95,7 @@ router.put("/messages/:id", protect, authorize("admin"), updateMessage);
 router.delete("/messages/:id", protect, authorize("admin"), deleteMessage);
 
 // ==================================================
-// EXHIBITOR CRUD (admin)
+// 5. EXHIBITOR CRUD (admin)
 // ==================================================
 router.post("/", protect, authorize("admin"), createExhibitor);
 router.get("/", protect, authorize("admin"), getAllExhibitors);
