@@ -1,12 +1,37 @@
+/* ================= GLOBAL DARK BACKGROUND (White patti fix) ================= */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background-color: #0f0224 !important;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content wrapper (jahan baaki page ka content hai) */
+#root > *,
+.app,
+.main-content {
+  flex: 1; /* Ye footer ko automatically neeche push karega */
+}
+
 /* ================= FOOTER WRAPPER ================= */
 .ft-wrapper {
   background: radial-gradient(circle at top right, #240755 0%, #160430 60%, #0f0224 100%);
   color: #c4b5fd;
-  padding: 64px 0 0;
-  margin-top: 60px;
   border-top: 1px solid rgba(168, 85, 247, 0.2);
   position: relative;
-  overflow: hidden;
+  width: 100%;
+  z-index: 10;
+  overflow: visible;
+  padding: 45px 0 25px;
+  margin-top: auto; /* Footer hamesha page ke end pe */
+  margin-bottom: 0;
 }
 
 /* Subtle top glow line */
@@ -22,6 +47,7 @@
 }
 
 .ft-container {
+  width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -31,8 +57,8 @@
 .ft-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
-  gap: 48px;
-  padding-bottom: 48px;
+  gap: 35px;
+  padding-bottom: 35px;
 }
 
 /* ================= BRAND COLUMN ================= */
@@ -188,7 +214,7 @@
 /* ================= BOTTOM BAR ================= */
 .ft-bottom {
   border-top: 1px solid rgba(196, 181, 253, 0.12);
-  padding: 22px 0;
+  padding: 20px 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -196,6 +222,7 @@
   gap: 12px;
   font-size: 12.5px;
   color: #a78bfa;
+  margin-top: 0;
 }
 
 .ft-bottom-links {
@@ -221,7 +248,7 @@
 @media (max-width: 950px) {
   .ft-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    gap: 30px;
   }
   .ft-brand-col {
     grid-column: span 2;
@@ -233,12 +260,12 @@
 
 @media (max-width: 560px) {
   .ft-wrapper {
-    padding: 48px 0 0;
+    padding: 35px 0 20px;
   }
   .ft-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
-    padding-bottom: 36px;
+    gap: 25px;
+    padding-bottom: 25px;
   }
   .ft-brand-col {
     grid-column: span 1;
@@ -247,53 +274,6 @@
     flex-direction: column;
     text-align: center;
     justify-content: center;
+    gap: 12px;
   }
-    /* FOOTER SPACING */
-.ft-wrapper {
-  width: 100%;
-  margin-top: 70px;
-  padding-top: 60px;
-  padding-bottom: 20px;
-  position: relative;
-}
-
-/* Footer Container */
-.ft-container {
-  width: 90%;
-  max-width: 1250px;
-  margin: 0 auto;
-}
-
-/* Footer Grid */
-.ft-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 35px;
-  padding-bottom: 40px;
-}
-
-/* Footer Bottom */
-.ft-bottom {
-  margin-top: 25px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(255,255,255,0.15);
-}
-
-@media (max-width: 768px) {
-  .ft-wrapper {
-    margin-top: 45px;
-    padding-top: 40px;
-  }
-
-  .ft-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-  }
-}
-
-@media (max-width: 480px) {
-  .ft-grid {
-    grid-template-columns: 1fr;
-  }
-}
 }

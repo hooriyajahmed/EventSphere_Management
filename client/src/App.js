@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   Routes,
@@ -20,8 +19,6 @@ import Contact from "./pages/contact";
 /* ================= DASHBOARDS ================= */
 
 import Dashboard from "./pages/Dashboard";
-// import Dashboard from "./pages/Dashboard";
-// import Dashboard from "./adminDashboard/friendFrontend/ConnectedAdminDashboard";
 import ExhibitorDashboard from "./pages/ExhibitorDashboard";
 import ExhibitorProfile from "./pages/ExhibitorProfile";
 import AttendeeDashboard from "./pages/AttendeeDashboard";
@@ -64,56 +61,26 @@ function App() {
     navigate(routeMap[page] || "/");
   };
 
-  // Auth page layout
+  // ✅ FIXED: fixed inset-0 se top dark bar hide hoga aur card bilkul center aayega
   const centerStyle =
-    "min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 p-4";
+    "fixed inset-0 z-50 overflow-y-auto w-full flex items-center justify-center bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 p-4";
 
   return (
     <Routes>
 
       {/* ================= MAIN PAGES ================= */}
 
-      <Route
-        path="/"
-        element={<Home onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/about"
-        element={<About onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/events"
-        element={<Events onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/schedule"
-        element={<Schedule onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/exhibitors"
-        element={<Exhibitors onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/analytics"
-        element={<Analytics onNavigate={onNavigate} />}
-      />
-
-      <Route
-        path="/contact"
-        element={<Contact onNavigate={onNavigate} />}
-      />
+      <Route path="/" element={<Home onNavigate={onNavigate} />} />
+      <Route path="/about" element={<About onNavigate={onNavigate} />} />
+      <Route path="/events" element={<Events onNavigate={onNavigate} />} />
+      <Route path="/schedule" element={<Schedule onNavigate={onNavigate} />} />
+      <Route path="/exhibitors" element={<Exhibitors onNavigate={onNavigate} />} />
+      <Route path="/analytics" element={<Analytics onNavigate={onNavigate} />} />
+      <Route path="/contact" element={<Contact onNavigate={onNavigate} />} />
 
       {/* ================= ADMIN DASHBOARD ================= */}
 
-      <Route
-        path="/dashboard"
-        element={<Dashboard onNavigate={onNavigate} />}
-      />
+      <Route path="/dashboard" element={<Dashboard onNavigate={onNavigate} />} />
 
       {/* ================= EXHIBITOR PORTAL ================= */}
 
@@ -121,7 +88,6 @@ function App() {
         path="/exhibitor-dashboard"
         element={<ExhibitorDashboard onNavigate={onNavigate} />}
       />
-
       <Route
         path="/exhibitor-profile"
         element={<ExhibitorProfile onNavigate={onNavigate} />}
@@ -133,7 +99,6 @@ function App() {
         path="/attendee-dashboard"
         element={<AttendeeDashboard onNavigate={onNavigate} />}
       />
-
       <Route
         path="/attendee-event"
         element={<AttendeeEvent onNavigate={onNavigate} />}
@@ -167,13 +132,7 @@ function App() {
         }
       />
 
-     
-
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
-
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -5,11 +5,11 @@ function Login({ onSwitch, onLoginSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="w-full max-w-5xl bg-white rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden border border-purple-200">
+    <div className="w-full max-w-5xl max-h-[90vh] bg-white rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-y-auto border border-purple-200">
 
       {/* LEFT SIDE */}
       <div
-        className="text-white p-8 relative flex flex-col justify-between bg-cover bg-center"
+        className="text-white p-6 md:p-8 relative flex flex-col justify-between bg-cover bg-center"
         style={{
           backgroundImage:
             "linear-gradient(to bottom, rgba(15, 13, 36, 0.92), rgba(124, 58, 237, 0.85)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80')",
@@ -17,8 +17,8 @@ function Login({ onSwitch, onLoginSuccess }) {
       >
         <div>
           <div className="text-center">
-            <div className="text-4xl mb-2">💠</div>
-            <h1 className="text-3xl font-bold tracking-wide">
+            <div className="text-3xl mb-2">💠</div>
+            <h1 className="text-2xl md:text-3xl font-bold tracking-wide">
               Event<span className="text-pink-300">Sphere</span>
             </h1>
             <p className="text-center text-purple-200 mt-1 text-xs tracking-wide">
@@ -26,42 +26,47 @@ function Login({ onSwitch, onLoginSuccess }) {
             </p>
           </div>
 
-          <h2 className="text-3xl font-bold mt-8 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-bold mt-6 leading-tight">
             Your <span className="text-pink-300">Events.</span>
             <br />
             Our Platform.
           </h2>
 
-          <p className="mt-3 text-purple-100 text-sm leading-relaxed">
+          <p className="mt-2 text-purple-100 text-sm leading-relaxed">
             Discover, Manage and Be a Part of Amazing Events
           </p>
 
-          <div className="mt-6 space-y-3 text-sm">
+          <div className="mt-5 space-y-2.5 text-sm">
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-2.5 rounded-xl border border-white/10">
-              <span className="bg-purple-600 w-9 h-9 flex items-center justify-center rounded-full">📅</span>
+              <span className="bg-purple-600 w-8 h-8 flex items-center justify-center rounded-full">
+                📅
+              </span>
               <p>Explore Events</p>
             </div>
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-2.5 rounded-xl border border-white/10">
-              <span className="bg-purple-600 w-9 h-9 flex items-center justify-center rounded-full">👥</span>
+              <span className="bg-purple-600 w-8 h-8 flex items-center justify-center rounded-full">
+                👥
+              </span>
               <p>Connect with Community</p>
             </div>
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-2.5 rounded-xl border border-white/10">
-              <span className="bg-purple-600 w-9 h-9 flex items-center justify-center rounded-full">🏆</span>
+              <span className="bg-purple-600 w-8 h-8 flex items-center justify-center rounded-full">
+                🏆
+              </span>
               <p>Grow Your Network</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 text-center text-xs text-purple-200 italic">
+        <div className="mt-6 text-center text-xs text-purple-200 italic">
           🎤 Live Event Stage • Together for a Smarter Experience
         </div>
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="bg-white p-8 flex flex-col justify-center">
-
+      <div className="bg-white p-6 md:p-8 flex flex-col justify-center">
         {/* ROLE BUTTONS */}
-        <div className="grid grid-cols-3 gap-2 mb-6">
+        <div className="grid grid-cols-3 gap-2 mb-4">
           {["📅 Organizer", "👥 Attendee", "🏢 Exhibitor"].map((r) => {
             const name = r.split(" ")[1];
             return (
@@ -69,7 +74,7 @@ function Login({ onSwitch, onLoginSuccess }) {
                 key={name}
                 type="button"
                 onClick={() => setRole(name)}
-                className={`border p-2.5 rounded-xl text-xs font-semibold transition ${
+                className={`border p-2 rounded-xl text-[11px] sm:text-xs font-semibold transition ${
                   role === name
                     ? "border-purple-700 bg-gradient-to-r from-purple-700 to-pink-500 text-white shadow-md"
                     : "border-purple-100 bg-purple-50 text-gray-700 hover:border-purple-300"
@@ -82,15 +87,22 @@ function Login({ onSwitch, onLoginSuccess }) {
         </div>
 
         {/* HEADING */}
-        <div className="text-center mb-5">
-          <div className="text-3xl mb-1">📅✨</div>
-          <h2 className="text-2xl font-bold text-gray-900">Welcome Back!</h2>
+        <div className="text-center mb-4">
+          <div className="text-2xl mb-1">📅✨</div>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900">
+            Welcome Back!
+          </h2>
           <p className="text-xs text-gray-500 mt-1">
             Login to your EventSphere account
           </p>
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); onLoginSuccess && onLoginSuccess(); }}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onLoginSuccess && onLoginSuccess();
+          }}
+        >
           <label className="block mb-1 text-xs font-medium text-gray-700">
             Email Address
           </label>
@@ -137,7 +149,7 @@ function Login({ onSwitch, onLoginSuccess }) {
         </form>
 
         {/* SWITCH TO REGISTER */}
-        <p className="text-center text-xs text-gray-600 mt-5">
+        <p className="text-center text-xs text-gray-600 mt-4">
           Don't have an account?{" "}
           <button
             type="button"
@@ -149,7 +161,7 @@ function Login({ onSwitch, onLoginSuccess }) {
         </p>
 
         {/* BACK TO HOME */}
-        <p className="text-center text-xs text-gray-500 mt-3">
+        <p className="text-center text-xs text-gray-500 mt-2">
           <button
             type="button"
             onClick={onLoginSuccess}
