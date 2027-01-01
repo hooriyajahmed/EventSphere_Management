@@ -4,6 +4,44 @@ function Register({ onSwitch, onRegisterSuccess }) {
   const [role, setRole] = useState("Organizer");
   const [showPassword, setShowPassword] = useState(false);
 
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    companyName: "",
+    phone: "",
+    description: "",
+    products: "",
+    logo: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const payload = {
+      name: form.name,
+      email: form.email,
+      password: form.password,
+      role: role.toLowerCase(),
+    };
+
+    if (role === "Exhibitor") {
+      payload.companyName = form.companyName;
+      payload.phone = form.phone;
+      payload.description = form.description;
+      payload.products = form.products;
+      payload.logo = form.logo;
+    }
+
+    console.log(payload);
+    if (onRegisterSuccess) onRegisterSuccess(payload);
+  };
+
   return (
     <div className="w-full max-w-5xl bg-white rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden border border-purple-200">
 
@@ -99,37 +137,39 @@ function Register({ onSwitch, onRegisterSuccess }) {
           </p>
         </div>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (onRegisterSuccess) onRegisterSuccess();
-          }}
-        >
-          <label className="block mb-1 text-xs font-medium text-gray-700">
-            Full Name
-          </label>
+        <form onSubmit={handleSubmit}>
+          {/* BASIC FIELDS */}
+          <label className="block mb-1 text-xs font-medium text-gray-700">Full Name</label>
           <input
+            name="name"
+            value={form.name}
+            onChange={handleChange}
             type="text"
             placeholder="Full Name"
+            required
             className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
           />
 
-          <label className="block mb-1 text-xs font-medium text-gray-700">
-            Email Address
-          </label>
+          <label className="block mb-1 text-xs font-medium text-gray-700">Email Address</label>
           <input
+            name="email"
+            value={form.email}
+            onChange={handleChange}
             type="email"
             placeholder="Email Address"
+            required
             className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
           />
 
-          <label className="block mb-1 text-xs font-medium text-gray-700">
-            Password
-          </label>
+          <label className="block mb-1 text-xs font-medium text-gray-700">Password</label>
           <div className="relative mb-3">
             <input
+              name="password"
+              value={form.password}
+              onChange={handleChange}
               type={showPassword ? "text" : "password"}
               placeholder="Password"
+              required
               className="w-full border border-purple-200 bg-purple-50 p-2.5 pr-10 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 text-sm"
             />
             <button
@@ -141,13 +181,15 @@ function Register({ onSwitch, onRegisterSuccess }) {
             </button>
           </div>
 
-          <label className="block mb-1 text-xs font-medium text-gray-700">
-            Confirm Password
-          </label>
+          <label className="block mb-1 text-xs font-medium text-gray-700">Confirm Password</label>
           <div className="relative mb-3">
             <input
+              name="confirmPassword"
+              value={form.confirmPassword}
+              onChange={handleChange}
               type={showPassword ? "text" : "password"}
               placeholder="Confirm Password"
+              required
               className="w-full border border-purple-200 bg-purple-50 p-2.5 pr-10 rounded-xl outline-none focus:ring-2 focus:ring-purple-500 text-sm"
             />
             <button
@@ -159,11 +201,68 @@ function Register({ onSwitch, onRegisterSuccess }) {
             </button>
           </div>
 
+          {/* EXHIBITOR EXTRA FIELDS */}
+          {role === "Exhibitor" && (
+            <>
+              <label className="block mb-1 text-xs font-medium text-gray-700">Company Name</label>
+              <input
+                name="companyName"
+                value={form.companyName}
+                onChange={handleChange}
+                type="text"
+                placeholder="Company Name"
+                required
+                className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              />
+
+              <label className="block mb-1 text-xs font-medium text-gray-700">Phone</label>
+              <input
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                type="text"
+                placeholder="Phone Number"
+                required
+                className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              />
+
+              <label className="block mb-1 text-xs font-medium text-gray-700">Description</label>
+              <input
+                name="description"
+                value={form.description}
+                onChange={handleChange}
+                type="text"
+                placeholder="Description"
+                className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              />
+
+              <label className="block mb-1 text-xs font-medium text-gray-700">Products</label>
+              <input
+                name="products"
+                value={form.products}
+                onChange={handleChange}
+                type="text"
+                placeholder="Products"
+                className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              />
+
+              <label className="block mb-1 text-xs font-medium text-gray-700">Logo</label>
+              <input
+                name="logo"
+                value={form.logo}
+                onChange={handleChange}
+                type="text"
+                placeholder="Logo"
+                className="w-full border border-purple-200 bg-purple-50 p-2.5 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              />
+            </>
+          )}
+
+          {/* ROLE SELECT */}
           <div className="mb-4">
             <p className="text-xs font-medium text-gray-700 mb-2">
               Select Your Role <span className="text-red-500">*</span>
             </p>
-
             <div className="grid grid-cols-3 gap-2">
               {["📅 Organizer", "👥 Attendee", "🏪 Exhibitor"].map((r) => {
                 const name = r.split(" ")[1];

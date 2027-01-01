@@ -1,0 +1,278 @@
+/* =============== SIDEBAR MAIN =============== */
+.db-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 270px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #190633;
+  color: #fff;
+
+  overflow: hidden;
+  z-index: 1000;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =============== HEADER (FIXED TOP) =============== */
+.db-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 25px 20px;
+  flex-shrink: 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.db-brand-logo {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+
+  font-size: 23px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(147, 51, 234, 0.3);
+}
+
+.db-brand-text h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.db-brand-text p {
+  margin-top: 4px;
+  color: #a99abb;
+  font-size: 11px;
+}
+
+/* =============== SCROLL AREA =============== */
+.db-sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 25px 15px 24px;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.6) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar — clean, no arrows */
+.db-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.db-sidebar-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.db-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.db-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.6);
+  border-radius: 10px;
+}
+
+.db-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.9);
+}
+
+/* =============== MENU HEADING =============== */
+.db-menu-heading {
+  padding: 0 12px;
+  margin-bottom: 15px;
+
+  color: #9d8bb3;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* =============== NAVIGATION =============== */
+.db-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.db-nav button {
+  position: relative;
+
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 12px 14px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  background: transparent;
+  color: #c8bad9;
+
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.db-nav button:hover {
+  background: rgba(147, 51, 234, 0.13);
+  color: #fff;
+}
+
+.db-nav button.active {
+  background: linear-gradient(
+    100deg,
+    rgba(147, 51, 234, 0.3),
+    rgba(192, 38, 211, 0.16)
+  );
+
+  border-color: rgba(192, 132, 252, 0.25);
+  color: #fff;
+}
+
+.db-nav-icon {
+  width: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.db-nav-label {
+  flex: 1;
+}
+
+.db-active-indicator {
+  width: 5px;
+  height: 22px;
+
+  position: absolute;
+  right: 0;
+
+  background: #d946ef;
+  border-radius: 5px 0 0 5px;
+}
+
+/* =============== FOOTER (FIXED BOTTOM) =============== */
+.db-sidebar-footer {
+  flex-shrink: 0;
+  padding: 15px;
+
+  background: #190633;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.db-sidebar-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-bottom: 14px;
+}
+
+.db-sidebar-tagline span {
+  color: #d946ef;
+  font-size: 15px;
+}
+
+.db-sidebar-tagline p {
+  color: #a99abb;
+  font-size: 11px;
+}
+
+/* =============== LOGOUT =============== */
+.db-logout {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px;
+
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 11px;
+
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.db-logout:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 850px) {
+  .db-sidebar {
+    width: 220px;
+  }
+
+  .db-sidebar-header {
+    padding: 20px 14px;
+  }
+
+  .db-sidebar-scroll {
+    padding: 20px 12px 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .db-sidebar {
+    width: 190px;
+  }
+
+  .db-brand-text h2 {
+    font-size: 16px;
+  }
+
+  .db-sidebar-scroll {
+    padding: 16px 10px 18px;
+  }
+
+  .db-nav button {
+    font-size: 12px;
+    padding: 11px 10px;
+  }
+}
+

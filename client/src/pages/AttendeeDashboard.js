@@ -7,6 +7,9 @@ function AttendeeDashboard({ onNavigate }) {
   const [section, setSection] = useState("events");
   const [notifications, setNotifications] = useState(3);
 
+  // ✅ Exact Organizer Dashboard jaisa state
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [exhibitors] = useState([
     { id: 1, name: "Tech Solutions", category: "TECHNOLOGY", booth: "B-01", location: "Hall A", desc: "AI & Cloud solutions provider.", email: "contact@techsolutions.com" },
     { id: 2, name: "Nexa Corp", category: "BUSINESS", booth: "B-02", location: "Hall A", desc: "Enterprise consulting & scaling.", email: "info@nexacorp.com" },
@@ -81,44 +84,79 @@ function AttendeeDashboard({ onNavigate }) {
 
   return (
     <div className="db-page">
-      {/* ================= SIDEBAR ================= */}
-      <aside className="db-sidebar">
-        <div className="db-brand">
-          <div className="db-logo">E</div>
-          <div className="db-brand-text">
-            <h2>EventSphere</h2>
-            <p>Attendee Portal</p>
+      {/* ✅ Overlay */}
+      <div
+        className={`db-sidebar-overlay ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      />
+
+      {/* ✅ Wrapper (Organizer Dashboard jaisa exact) */}
+      <div
+        className={`db-sidebar-wrap ${sidebarOpen ? "open" : ""}`}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: sidebarOpen ? 0 : "-300px",
+          width: "260px",
+          height: "100vh",
+          zIndex: 1000,
+          transition: "left 0.3s ease",
+          overflowY: "auto",
+          display: window.innerWidth <= 1024 ? "block" : "contents",
+        }}
+      >
+        {/* ================= SIDEBAR ================= */}
+        <aside className="db-sidebar">
+          <div className="db-brand">
+            <div className="db-logo">E</div>
+            <div className="db-brand-text">
+              <h2>EventSphere</h2>
+              <p>Attendee Portal</p>
+            </div>
           </div>
-        </div>
 
-        <nav className="db-nav">
-          {menu.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              className={section === item.key ? "active" : ""}
-              onClick={() => setSection(item.key)}
-            >
-              <span className="nav-ic">{item.icon}</span>
-              <span>{item.label}</span>
-              {item.badge > 0 && <em className="db-badge">{item.badge}</em>}
+          <nav className="db-nav">
+            {menu.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={section === item.key ? "active" : ""}
+                onClick={() => {
+                  setSection(item.key);
+                  setSidebarOpen(false);
+                }}
+              >
+                <span className="nav-ic">{item.icon}</span>
+                <span>{item.label}</span>
+                {item.badge > 0 && <em className="db-badge">{item.badge}</em>}
+              </button>
+            ))}
+            <button type="button" onClick={() => go("home")}>
+              <span className="nav-ic">↪️</span>
+              <span>Logout</span>
             </button>
-          ))}
-          <button type="button" onClick={() => go("home")}>
-            <span className="nav-ic">↪️</span>
-            <span>Logout</span>
-          </button>
-        </nav>
+          </nav>
 
-        <div className="db-sidebar-bottom">
-          <p>Discover • Connect • Learn</p>
-          <span>★</span>
-        </div>
-      </aside>
+          <div className="db-sidebar-bottom">
+            <p>Discover • Connect • Learn</p>
+            <span>★</span>
+          </div>
+        </aside>
+      </div>
 
       {/* ================= MAIN ================= */}
       <main className="db-main">
         <div className="db-topbar">
+          {/* ✅ Hamburger Button */}
+          <button
+            type="button"
+            className="db-menu-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle Sidebar"
+          >
+            ☰
+          </button>
+
           <div className="db-search">
             <span>🔍</span>
             <input type="text" placeholder="Search events, exhibitors, sessions..." />

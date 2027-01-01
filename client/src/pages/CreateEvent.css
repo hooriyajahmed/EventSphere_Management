@@ -197,3 +197,100 @@
     grid-column: span 1;
   }
 }
+
+/* =========================================
+   ✅ IMPROVED: Preview Override + Mobile Polish
+========================================= */
+.ce-preview-card,
+.db-card.ce-preview-card {
+  background: linear-gradient(155deg, #240b54 0%, #4c1d95 55%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 14px 34px rgba(76, 29, 149, 0.35) !important;
+}
+
+.ce-preview-card .ce-preview-head {
+  color: #e9d5ff !important;
+}
+
+.ce-preview-card .ce-preview-banner {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.ce-preview-card .ce-badge {
+  background: linear-gradient(90deg, #ec4899, #db2777) !important;
+  color: #ffffff !important;
+}
+
+.ce-preview-card .ce-preview-banner h3 {
+  color: #ffffff !important;
+}
+
+.ce-preview-card .ce-meta span {
+  color: #ddd6fe !important;
+}
+
+.ce-preview-card .ce-preview-desc {
+  color: #e9d5ff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.ce-preview-card .ce-floor-box {
+  background: rgba(236, 72, 153, 0.22) !important;
+  border: 1px solid rgba(244, 114, 182, 0.40) !important;
+}
+
+.ce-preview-card .ce-floor-box strong {
+  color: #f9a8d4 !important;
+}
+
+.ce-preview-card .ce-floor-box p {
+  color: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+  .ce-layout {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .ce-preview-card {
+    position: static !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .ce-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .ce-full {
+    grid-column: span 1 !important;
+  }
+
+  .ce-form-card {
+    padding: 18px !important;
+  }
+
+  .ce-actions {
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+  }
+
+  .ce-actions button {
+    width: 100% !important;
+  }
+
+  .ce-back-btn {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .db-page-head {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}

@@ -1,11 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import "./about.css";
 
 function About({ onNavigate }) {
+  // ✅ ADDED: Mobile menu state
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const go = (page) => {
     if (onNavigate) {
       onNavigate(page);
     }
+  };
+
+  const handleNav = (page) => {
+    go(page);
+    setMenuOpen(false); // ✅ close menu on click
   };
 
   return (
@@ -31,14 +39,31 @@ function About({ onNavigate }) {
             </div>
           </div>
 
-          <nav className="ab-nav">
-            <button type="button" onClick={() => go("home")}>Home</button>
-            <button type="button" className="active" onClick={() => go("about")}>About</button>
-            <button type="button" onClick={() => go("events")}>Events</button>
-            <button type="button" onClick={() => go("schedule")}>Schedule</button>
-            <button type="button" onClick={() => go("exhibitors")}>Exhibitors</button>
-            <button type="button" onClick={() => go("analytics")}>Analytics</button>
-            <button type="button" onClick={() => go("contact")}>Contact</button>
+          {/* ✅ ADDED: Hamburger button (mobile only) */}
+          <button
+            type="button"
+            className="ab-menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle Menu"
+          >
+            ☰
+          </button>
+
+          {/* ✅ ADDED: open class toggle for mobile dropdown */}
+          <nav className={`ab-nav ${menuOpen ? "open" : ""}`}>
+            <button type="button" onClick={() => handleNav("home")}>Home</button>
+            <button type="button" className="active" onClick={() => handleNav("about")}>About</button>
+            <button type="button" onClick={() => handleNav("events")}>Events</button>
+            <button type="button" onClick={() => handleNav("schedule")}>Schedule</button>
+            <button type="button" onClick={() => handleNav("exhibitors")}>Exhibitors</button>
+            <button type="button" onClick={() => handleNav("analytics")}>Analytics</button>
+            <button type="button" onClick={() => handleNav("contact")}>Contact</button>
+
+            {/* ✅ ADDED: Mobile menu ke andar Login/Register */}
+            <div className="ab-mobile-auth">
+              <button type="button" className="ab-login" onClick={() => handleNav("login")}>Login</button>
+              <button type="button" className="ab-btn-primary" onClick={() => handleNav("register")}>Register</button>
+            </div>
           </nav>
 
           <div className="ab-nav-cta">

@@ -10,6 +10,9 @@ function ExhibitorDashboard({ onNavigate }) {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [selectedBooth, setSelectedBooth] = useState("B12");
 
+  // ✅ ADDED: Mobile Sidebar open/close state
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const profile = {
     companyName: "TechNova Ltd.",
     description: "IT Solutions & Software Development",
@@ -27,11 +30,23 @@ function ExhibitorDashboard({ onNavigate }) {
 
   const booths = ["A1", "A2", "A3", "B1", "B12", "B3", "C1", "C2", "C3", "D1", "D2", "D3"];
 
+  // Helper: tab change + mobile sidebar band
+  const selectTab = (tab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false);
+  };
+
   return (
     <div className="exhibitor-dashboard">
 
+      {/* ✅ ADDED: Mobile Backdrop Overlay */}
+      <div
+        className={`exhibitor-sidebar-overlay ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      />
+
       {/* ================= SIDEBAR ================= */}
-      <aside className="exhibitor-sidebar">
+      <aside className={`exhibitor-sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
           <div className="brand-logo">E</div>
           <div>
@@ -43,42 +58,42 @@ function ExhibitorDashboard({ onNavigate }) {
         <ul className="sidebar-menu">
           <li
             className={activeTab === "dashboard" ? "active" : ""}
-            onClick={() => setActiveTab("dashboard")}
+            onClick={() => selectTab("dashboard")}
           >
             📊 Dashboard
           </li>
 
           <li
             className={activeTab === "profile" ? "active" : ""}
-            onClick={() => setActiveTab("profile")}
+            onClick={() => selectTab("profile")}
           >
             👤 My Profile
           </li>
 
           <li
             className={activeTab === "booth" ? "active" : ""}
-            onClick={() => setActiveTab("booth")}
+            onClick={() => selectTab("booth")}
           >
             🏪 Booth Management
           </li>
 
           <li
             className={activeTab === "messages" ? "active" : ""}
-            onClick={() => setActiveTab("messages")}
+            onClick={() => selectTab("messages")}
           >
             💬 Messages <span className="badge">2</span>
           </li>
 
           <li
             className={activeTab === "network" ? "active" : ""}
-            onClick={() => setActiveTab("network")}
+            onClick={() => selectTab("network")}
           >
             👥 Exhibitor Network
           </li>
 
           <li
             className={activeTab === "support" ? "active" : ""}
-            onClick={() => setActiveTab("support")}
+            onClick={() => selectTab("support")}
           >
             🎧 Support
           </li>
@@ -94,8 +109,19 @@ function ExhibitorDashboard({ onNavigate }) {
       {/* ================= MAIN ================= */}
       <main className="exhibitor-main">
 
-        {/* Navbar (hamesha dikhega) */}
+        {/* Navbar */}
         <header className="exhibitor-navbar">
+
+          {/* ✅ ADDED: Hamburger Button (mobile & tablet only) */}
+          <button
+            type="button"
+            className="exhibitor-menu-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle Sidebar"
+          >
+            ☰
+          </button>
+
           <div className="search-box">
             <span>🔍</span>
             <input type="text" placeholder="Search events, booths..." />
@@ -133,7 +159,7 @@ function ExhibitorDashboard({ onNavigate }) {
                   <h2>👤 Company Profile</h2>
                   <button
                     className="edit-btn"
-                    onClick={() => setActiveTab("profile")}
+                    onClick={() => selectTab("profile")}
                   >
                     Edit Profile
                   </button>
@@ -180,13 +206,13 @@ function ExhibitorDashboard({ onNavigate }) {
                 <div className="booth-actions">
                   <button
                     className="outline-btn"
-                    onClick={() => setActiveTab("booth")}
+                    onClick={() => selectTab("booth")}
                   >
                     View Floor Plan
                   </button>
                   <button
                     className="primary-btn"
-                    onClick={() => setActiveTab("booth")}
+                    onClick={() => selectTab("booth")}
                   >
                     Manage Booth
                   </button>
@@ -224,7 +250,7 @@ function ExhibitorDashboard({ onNavigate }) {
                     </ul>
                     <button
                       className="primary-btn"
-                      onClick={() => setActiveTab("booth")}
+                      onClick={() => selectTab("booth")}
                     >
                       ✔ Reserve Booth
                     </button>
@@ -238,7 +264,7 @@ function ExhibitorDashboard({ onNavigate }) {
                   <h2>💬 Messages</h2>
                   <button
                     className="link-btn"
-                    onClick={() => setActiveTab("messages")}
+                    onClick={() => selectTab("messages")}
                   >
                     View All →
                   </button>
@@ -272,17 +298,17 @@ function ExhibitorDashboard({ onNavigate }) {
                   <div className="network-item">
                     <div className="net-logo blue">G</div>
                     <h4>GlobalTech</h4>
-                    <button onClick={() => setActiveTab("network")}>View Profile</button>
+                    <button onClick={() => selectTab("network")}>View Profile</button>
                   </div>
                   <div className="network-item">
                     <div className="net-logo green">E</div>
                     <h4>EcoTrade</h4>
-                    <button onClick={() => setActiveTab("network")}>View Profile</button>
+                    <button onClick={() => selectTab("network")}>View Profile</button>
                   </div>
                   <div className="network-item">
                     <div className="net-logo pink">I</div>
                     <h4>Innovex</h4>
-                    <button onClick={() => setActiveTab("network")}>View Profile</button>
+                    <button onClick={() => selectTab("network")}>View Profile</button>
                   </div>
                 </div>
               </div>
@@ -309,19 +335,10 @@ function ExhibitorDashboard({ onNavigate }) {
           </>
         )}
 
-        {/* ================= MY PROFILE PAGE ================= */}
         {activeTab === "profile" && <ExhibitorProfile />}
-
-        {/* ================= BOOTH MANAGEMENT PAGE ================= */}
         {activeTab === "booth" && <ExhibitorBooth />}
-
-        {/* ================= MESSAGES PAGE ================= */}
         {activeTab === "messages" && <ExhibitorMessages />}
-
-        {/* ================= EXHIBITOR NETWORK PAGE ================= */}
         {activeTab === "network" && <ExhibitorNetwork />}
-
-        {/* ================= SUPPORT PAGE ================= */}
         {activeTab === "support" && <ExhibitorSupport />}
 
       </main>

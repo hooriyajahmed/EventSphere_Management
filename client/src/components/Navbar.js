@@ -1,14 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Navbar.css";
 
-function Navbar({ onNavigate, activePage = "events" }) {
+function Navbar({ onNavigate, activePage = "home" }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const menuItems = [
+    { key: "home", label: "Home" },
+    { key: "about", label: "About" },
+    { key: "events", label: "Events" },
+    { key: "schedule", label: "Schedule" },
+    { key: "exhibitors", label: "Exhibitors" },
+    { key: "analytics", label: "Analytics" },
+    { key: "contact", label: "Contact" },
+  ];
+
   const go = (page) => {
-    if (onNavigate) onNavigate(page);
+    onNavigate?.(page);
+    setMenuOpen(false);
   };
 
   return (
     <header className="nav-wrapper">
-      {/* Top Strip */}
+      {/* TOP ANNOUNCEMENT BAR */}
       <div className="nav-topbar">
         <div className="nav-container nav-topbar-inner">
           <span>🚀 Early-bird registrations open for Tech Expo 2027 — Save 25%</span>
@@ -22,89 +35,90 @@ function Navbar({ onNavigate, activePage = "events" }) {
         </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* MAIN NAVBAR */}
       <div className="nav-main">
-        <div className="nav-container nav-main-inner">
-          {/* Logo */}
-          <div className="nav-logo" onClick={() => go("home")}>
-            <div className="nav-logo-mark">E</div>
-            <div>
-              <h2>EventSphere</h2>
-              <p>Event Management Platform</p>
-            </div>
-          </div>
-
-          {/* Menu */}
-          <nav className="nav-menu">
+        <div className="nav-container">
+          <div className="nav-main-inner">
+            {/* LOGO */}
             <button
               type="button"
-              className={activePage === "home" ? "nav-active" : ""}
+              className="nav-logo"
               onClick={() => go("home")}
+              aria-label="Go to home"
             >
-              Home
+              <span className="nav-logo-mark">E</span>
+              <span className="nav-brand-text">
+                <strong>EventSphere</strong>
+                <small>Event Management Platform</small>
+              </span>
             </button>
-            <button
-              type="button"
-              className={activePage === "about" ? "nav-active" : ""}
-              onClick={() => go("about")}
-            >
-              About
-            </button>
-            <button
-              type="button"
-              className={activePage === "events" ? "nav-active" : ""}
-              onClick={() => go("events")}
-            >
-              Events
-            </button>
-            <button
-              type="button"
-              className={activePage === "schedule" ? "nav-active" : ""}
-              onClick={() => go("schedule")}
-            >
-              Schedule
-            </button>
-            <button
-              type="button"
-              className={activePage === "exhibitors" ? "nav-active" : ""}
-              onClick={() => go("exhibitors")}
-            >
-              Exhibitors
-            </button>
-            <button
-              type="button"
-              className={activePage === "analytics" ? "nav-active" : ""}
-              onClick={() => go("analytics")}
-            >
-              Analytics
-            </button>
-            <button
-              type="button"
-              className={activePage === "contact" ? "nav-active" : ""}
-              onClick={() => go("contact")}
-            >
-              Contact
-            </button>
-          </nav>
 
-          {/* CTA Buttons */}
-          <div className="nav-cta">
-            <button type="button" className="nav-icon-btn" aria-label="Search">
-              🔍
-            </button>
+            {/* DESKTOP MENU */}
+            <nav
+              className={`nav-menu ${menuOpen ? "nav-menu-open" : ""}`}
+              aria-label="Main navigation"
+            >
+              {menuItems.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={activePage === item.key ? "nav-active" : ""}
+                  aria-current={activePage === item.key ? "page" : undefined}
+                  onClick={() => go(item.key)}
+                >
+                  {item.label}
+                </button>
+              ))}
+
+              {/* MOBILE CTA */}
+              <div className="nav-mobile-cta">
+                <button
+                  type="button"
+                  className="nav-mobile-login"
+                  onClick={() => go("login")}
+                >
+                  Login
+                </button>
+                <button
+                  type="button"
+                  className="nav-mobile-register"
+                  onClick={() => go("register")}
+                >
+                  Register
+                </button>
+              </div>
+            </nav>
+
+            {/* DESKTOP CTA */}
+            <div className="nav-cta">
+              <button
+                type="button"
+                className="nav-login"
+                onClick={() => go("login")}
+              >
+                Login
+              </button>
+              <button
+                type="button"
+                className="nav-register"
+                onClick={() => go("register")}
+              >
+                Register
+              </button>
+            </div>
+
+            {/* MOBILE MENU BUTTON */}
             <button
               type="button"
-              className="nav-login"
-              onClick={() => go("login")}
+              className={`nav-toggle ${menuOpen ? "nav-toggle-open" : ""}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="main-navigation"
             >
-              Login
-            </button>
-            <button
-              type="button"
-              className="nav-register"
-              onClick={() => go("register")}
-            >
-              Register
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </div>

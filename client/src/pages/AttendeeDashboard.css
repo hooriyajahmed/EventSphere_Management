@@ -45,7 +45,7 @@ html, body, #root {
   display: flex;
   flex-direction: column;
   padding: 22px 16px;
-  position: sticky;
+  position: fixed;
   top: 0;
   height: 100vh;
   box-shadow: 6px 0 26px rgba(26, 6, 61, 0.28);
@@ -86,7 +86,7 @@ html, body, #root {
   margin-top: 2px;
 }
 
-/* NAVIGATION (Works for <a> & <button>) */
+/* NAVIGATION */
 .db-nav {
   display: flex;
   flex-direction: column;
@@ -172,6 +172,7 @@ html, body, #root {
   flex: 1;
   min-width: 0;
   padding: 24px 32px;
+  margin-left: 250px;
 }
 
 /* TOPBAR */
@@ -694,6 +695,32 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
 }
 
+/* =========================================
+   ✅ ADDED: HAMBURGER & OVERLAY BASE
+========================================= */
+.db-sidebar-overlay {
+  display: none;
+}
+
+.db-menu-toggle {
+  display: none;
+  background: #ede9fe;
+  border: 1px solid #e9d5ff;
+  color: #6d28d9;
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-sidebar-wrap {
+  display: contents;
+}
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1100px) {
   .db-stats {
@@ -711,20 +738,142 @@ select:focus {
   }
 }
 
-@media (max-width: 768px) {
-  .db-page {
-    flex-direction: column;
-  }
-  .db-sidebar {
+/* ✅ FIXED: Mobile + Tablet Off-Canvas Sidebar (Exact Organizer Dashboard) */
+@media (max-width: 1024px) {
+  html, body {
+    overflow-x: hidden;
     width: 100%;
-    min-width: 100%;
-    height: auto;
-    position: relative;
   }
-  .db-stats {
-    grid-template-columns: 1fr;
+
+  .db-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
+
+  /* Wrapper Off-Canvas */
+  .db-sidebar-wrap {
+    position: fixed !important;
+    top: 0 !important;
+    left: -300px !important;
+    width: 260px !important;
+    max-width: 260px !important;
+    height: 100vh !important;
+    z-index: 1000 !important;
+    transition: left 0.3s ease !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .db-sidebar-wrap.open {
+    left: 0 !important;
+  }
+
+  /* Direct Sidebar Support (agar wrapper na ho) */
+  .db-sidebar-wrap .db-sidebar,
+  .db-sidebar,
+  aside.db-sidebar {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 22px 16px !important;
+    transform: none !important;
+    left: auto !important;
+    box-shadow: none !important;
+  }
+
+  .db-sidebar.open {
+    left: 0 !important;
+  }
+
+  /* Overlay */
+  .db-sidebar-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 5, 30, 0.5) !important;
+    z-index: 999 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .db-sidebar-overlay.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Main Full Width */
   .db-main {
-    padding: 18px;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 16px !important;
+    flex: none !important;
+  }
+
+  /* Hamburger visible */
+  .db-menu-toggle {
+    display: flex !important;
+    order: -1 !important;
+  }
+
+  /* Topbar neat */
+  .db-topbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-bottom: 18px !important;
+  }
+
+  .db-search {
+    flex: 1 1 160px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .db-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  .db-two-col,
+  .db-three-col,
+  .fp-halls,
+  .fp-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .db-table-wrap {
+    overflow-x: auto !important;
+  }
+}
+
+@media (max-width: 530px) {
+  .db-main {
+    padding: 14px !important;
+  }
+
+  .db-user-info {
+    display: none !important;
+  }
+
+  .db-sidebar-wrap {
+    width: 240px !important;
+    max-width: 240px !important;
+  }
+
+  .db-sidebar {
+    width: 240px !important;
+    min-width: 240px !important;
   }
 }

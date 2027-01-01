@@ -158,38 +158,44 @@ button {
   transform: translateY(-2px);
 }
 
-/* ================= HERO WITH BACKGROUND IMAGE ================= */
+/* ================= HERO — COMPACT & LOCKED ================= */
 .ev-hero {
   position: relative;
-  height: 420px;             /* Balanced height */
+  height: 340px;
+  min-height: 340px;
+  max-height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background: #1e0a45;
+  background: #23074d;
   padding: 0;
+  margin: 0;
 }
 
+/* Crowd/Audience image — !important se purani hands image override */
 .ev-hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80");
-  background-size: cover;
-  background-position: center;
+  background-image: url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80") !important;
+  background-size: cover !important;
+  background-position: center 35% !important;
+  background-repeat: no-repeat !important;
   z-index: 1;
-  transform: scale(1.03);
 }
 
+/* Purple → Pink gradient overlay */
 .ev-hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    120deg,
-    rgba(30, 10, 69, 0.86) 0%,
-    rgba(109, 40, 217, 0.76) 55%,
-    rgba(219, 39, 119, 0.82) 100%
-  );
+    110deg,
+    rgba(35, 7, 77, 0.92) 0%,
+    rgba(88, 28, 190, 0.82) 45%,
+    rgba(168, 40, 180, 0.78) 72%,
+    rgba(219, 39, 119, 0.88) 100%
+  ) !important;
   z-index: 2;
 }
 
@@ -197,38 +203,43 @@ button {
   position: relative;
   z-index: 3;
   width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 24px;
 }
 
 .ev-eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #f5d0fe;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
   backdrop-filter: blur(6px);
 }
 
 .ev-hero h1 {
-  font-size: 46px;
+  font-size: 40px;
   color: #ffffff;
   font-weight: 800;
-  margin-bottom: 14px;
-  line-height: 1.2;
+  margin-bottom: 12px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
 }
 
 .ev-hero h1 em {
   font-style: normal;
-  background: linear-gradient(90deg, #f9a8d4, #f472b6);
+  background: linear-gradient(90deg, #f9a8d4 0%, #f472b6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -236,24 +247,25 @@ button {
 
 .ev-hero-sub {
   color: #ede9fe;
-  font-size: 15.5px;
+  font-size: 14px;
   max-width: 540px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
-/* ================= FILTER BAR (FIXED!) ================= */
-/* Specificity badhane ke liye .ev-container.ev-filter-bar use kiya */
+/* ================= FILTER BAR — CLEAN GAP ================= */
 .ev-container.ev-filter-bar {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 36px !important;    /* Hero se clear gap */
-  margin-bottom: 16px !important; /* Grid se gap */
+  margin-top: 32px !important;
+  margin-bottom: 28px !important;
   padding: 0 24px;
   max-width: 1200px;
+  position: relative;
+  z-index: 5;
 }
 
 .ev-filter-btn {
@@ -261,7 +273,7 @@ button {
   border: 1.5px solid #e9d5ff;
   color: #5b21b6;
   padding: 0 22px;
-  height: 40px;                   /* Fixed height prevents cutting */
+  height: 40px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
@@ -289,8 +301,8 @@ button {
 .ev-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  padding-top: 8px !important;    /* Clean top spacing */
+  gap: 28px;
+  padding-top: 0 !important;
   padding-bottom: 80px;
 }
 
@@ -422,32 +434,42 @@ button {
     display: none;
   }
   .ev-hero {
-    height: 360px;
+    height: 300px;
+    min-height: 300px;
+    max-height: 300px;
   }
   .ev-hero h1 {
-    font-size: 36px;
+    font-size: 32px;
   }
   .ev-container.ev-filter-bar {
-    margin-top: 28px !important;
+    margin-top: 26px !important;
+    margin-bottom: 22px !important;
   }
 }
 
 @media (max-width: 520px) {
   .ev-grid {
     grid-template-columns: 1fr;
-    padding: 8px 16px 60px !important;
+    padding: 0 16px 60px !important;
   }
   .ev-hero {
-    height: 300px;
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px;
   }
   .ev-hero h1 {
-    font-size: 28px;
+    font-size: 24px;
   }
   .ev-hero-sub {
-    font-size: 14px;
+    font-size: 13px;
+  }
+  .ev-eyebrow {
+    font-size: 10px;
+    padding: 4px 12px;
   }
   .ev-container.ev-filter-bar {
-    margin-top: 24px !important;
+    margin-top: 22px !important;
+    margin-bottom: 18px !important;
     gap: 8px;
   }
   .ev-filter-btn {
@@ -455,4 +477,79 @@ button {
     padding: 0 16px;
     font-size: 12px;
   }
+}
+
+/* =========================================
+   🔥 EVENTS HERO FIX (ADDED ONLY AT END)
+   Home jaisa clean left-aligned look
+========================================= */
+.ev-hero {
+  height: auto !important;
+  min-height: 420px !important;
+  max-height: none !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 90px 0 80px !important;
+}
+
+.ev-hero-bg {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(18, 5, 34, 0.95) 0%,
+      rgba(65, 15, 95, 0.65) 60%,
+      rgba(126, 34, 206, 0.45) 100%
+    ),
+    url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=2000&q=90") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.ev-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 5, 30, 0.05) 0%,
+    rgba(17, 5, 30, 0.5) 100%
+  ) !important;
+}
+
+.ev-hero-inner {
+  width: min(1180px, 92%) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+.ev-eyebrow {
+  background: rgba(168, 85, 247, 0.18) !important;
+  border: 1px solid rgba(216, 180, 254, 0.45) !important;
+  color: #e9d5ff !important;
+  font-size: 11px !important;
+  padding: 10px 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.ev-hero h1 {
+  font-size: clamp(40px, 5vw, 62px) !important;
+  letter-spacing: -2px !important;
+  color: #ffffff !important;
+  margin-bottom: 18px !important;
+}
+
+.ev-hero h1 em {
+  background: linear-gradient(120deg, #e9d5ff, #c084fc, #f0abfc) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.ev-hero-sub {
+  max-width: 680px !important;
+  margin: 0 !important;
+  color: #e3d5f0 !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
 }

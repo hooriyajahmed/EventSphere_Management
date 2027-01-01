@@ -75,26 +75,25 @@ function Events({ onNavigate }) {
 
   return (
     <div className="ev-page">
-      {/* Naya Navbar Component */}
       <Navbar onNavigate={onNavigate} activePage="events" />
 
-      {/* ================= PAGE HERO WITH BACKGROUND IMAGE ================= */}
+      {/* ================= HERO SECTION (ABOUT US STYLE) ================= */}
       <section className="ev-hero">
         <div className="ev-hero-bg"></div>
         <div className="ev-hero-overlay"></div>
 
-        <div className="ev-container ev-hero-inner">
-          <span className="ev-eyebrow">UPCOMING EVENTS</span>
+        <div className="ev-hero-inner">
+          <span className="ev-eyebrow">✨ UPCOMING EVENTS</span>
           <h1>
             Discover <em>Events</em>
           </h1>
           <p className="ev-hero-sub">
-            Connect with industry leaders, explore innovative products, showcase your business, and discover endless opportunities — all in one extraordinary expo experience.
+            “EventSphere is built for modern organizers — combining smart planning, exhibitor management, and real-time analytics into one seamless platform.”
           </p>
         </div>
       </section>
 
-      {/* ================= CATEGORY FILTER ================= */}
+      {/* ================= FILTER BAR (WITH GAP) ================= */}
       <section className="ev-container ev-filter-bar">
         {categories.map((cat) => (
           <button
@@ -108,7 +107,7 @@ function Events({ onNavigate }) {
         ))}
       </section>
 
-      {/* ================= EVENTS GRID ================= */}
+      {/* ================= EVENTS GRID (WITH GAP) ================= */}
       <section className="ev-container ev-grid">
         {filteredEvents.map((ev) => (
           <div className="ev-card" key={ev.id}>
@@ -132,7 +131,6 @@ function Events({ onNavigate }) {
         ))}
       </section>
 
-      {/* Naya Footer Component */}
       <Footer onNavigate={onNavigate} />
     </div>
   );

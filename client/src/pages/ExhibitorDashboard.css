@@ -659,6 +659,28 @@ body {
   margin-top: 10px;
 }
 
+/* =========================================
+   ✅ ADDED: HAMBURGER & OVERLAY BASE
+========================================= */
+.exhibitor-sidebar-overlay {
+  display: none;
+}
+
+.exhibitor-menu-toggle {
+  display: none;
+  background: #f3e8ff;
+  border: 1px solid #e9d5ff;
+  color: #7e22ce;
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1000px) {
   .dashboard-grid {
@@ -669,27 +691,124 @@ body {
   }
 }
 
-@media (max-width: 700px) {
+/* ✅ FIXED: Off-Canvas Sidebar (Tablet + Mobile) */
+@media (max-width: 1024px) {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .exhibitor-dashboard {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
   .exhibitor-sidebar {
-    width: 70px;
-    padding: 15px 8px;
+    position: fixed !important;
+    top: 0 !important;
+    left: -300px !important;
+    width: 255px !important;
+    min-width: 255px !important;
+    height: 100vh !important;
+    z-index: 1000 !important;
+    transition: left 0.3s ease !important;
+    overflow-y: auto !important;
   }
-  .sidebar-brand h2,
-  .sidebar-brand p,
-  .sidebar-footer {
-    display: none;
+
+  .exhibitor-sidebar.open {
+    left: 0 !important;
   }
-  .sidebar-menu li {
-    text-align: center;
-    padding: 10px 0;
+
+  .exhibitor-sidebar-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 5, 30, 0.5) !important;
+    z-index: 999 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
   }
+
+  .exhibitor-sidebar-overlay.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .exhibitor-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 16px !important;
+    flex: none !important;
+  }
+
+  .exhibitor-menu-toggle {
+    display: flex !important;
+    order: -1 !important;
+  }
+
+  .exhibitor-navbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-bottom: 18px !important;
+  }
+
+  .search-box {
+    flex: 1 1 160px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .welcome-banner,
+  .dashboard-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
   .profile-body,
   .booth-body,
   .selection-body,
   .event-body {
     flex-direction: column;
   }
-  .booth-side {
+
+  .booth-side,
+  .profile-logo-box {
     width: 100%;
+  }
+
+  .network-grid {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 530px) {
+  .exhibitor-main {
+    padding: 14px !important;
+  }
+
+  .exhibitor-sidebar {
+    width: 240px !important;
+    min-width: 240px !important;
+  }
+
+  .user-info span {
+    display: none;
+  }
+
+  .booth-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

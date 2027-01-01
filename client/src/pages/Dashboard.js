@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import "./Dashboard.css";
 import CreateEvent from "./CreateEvent";
 import EditEvent from "./EditEvent";
+import Sidebar from "../components/Sidebar";
 
 function Dashboard({ onNavigate }) {
   const [section, setSection] = useState("overview");
+
+  // ✅ Mobile sidebar open/close state
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [expos, setExpos] = useState([
     {
@@ -87,54 +91,53 @@ function Dashboard({ onNavigate }) {
 
   return (
     <div className="db-page">
-      {/* SIDEBAR */}
-      <aside className="db-sidebar">
-        <div className="db-brand">
-          <div className="db-logo">E</div>
-          <div>
-            <h2>EventSphere</h2>
-            <p>Connect • Participate • Grow</p>
-          </div>
-        </div>
+      {/* ✅ Mobile backdrop overlay */}
+      <div
+        className={`db-sidebar-overlay ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      />
 
-        <nav className="db-nav">
-          {menu.map((item) => (
-            <button
-              type="button"
-              key={item.key}
-              className={
-                section === item.key ||
-                ((section === "create" || section === "edit") && item.key === "expos")
-                  ? "active"
-                  : ""
-              }
-              onClick={() => setSection(item.key)}
-            >
-              <span className="nav-ic">{item.icon}</span>
-              <span>{item.label}</span>
-              {item.badge && <em className="db-badge">{item.badge}</em>}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              if (onNavigate) onNavigate("home");
-            }}
-          >
-            <span className="nav-ic">↪️</span>
-            <span>Logout</span>
-          </button>
-        </nav>
-
-        <div className="db-sidebar-bottom">
-          <p>Plan • Organize • Inspire</p>
-          <span>★</span>
-        </div>
-      </aside>
+      {/* ✅ FIXED: inline style wrapper for guaranteed slide-in */}
+      <div
+        className={`db-sidebar-wrap ${sidebarOpen ? "open" : ""}`}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: sidebarOpen ? 0 : "-300px",
+          width: "260px",
+          height: "100vh",
+          zIndex: 1000,
+          transition: "left 0.3s ease",
+          overflowY: "auto",
+          display: window.innerWidth <= 768 ? "block" : "contents",
+        }}
+      >
+        <Sidebar
+          menu={menu}
+          active={section === "create" || section === "edit" ? "expos" : section}
+          onSelect={(key) => {
+            setSection(key);
+            setSidebarOpen(false);
+          }}
+          onLogout={() => onNavigate && onNavigate("home")}
+        />
+      </div>
 
       {/* MAIN */}
       <main className="db-main">
+
         <div className="db-topbar">
+
+          {/* ✅ Hamburger Button */}
+          <button
+            type="button"
+            className="db-menu-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle Sidebar"
+          >
+            ☰
+          </button>
+
           <div className="db-search">
             <span>🔍</span>
             <input type="text" placeholder="Search anything..." />
@@ -252,9 +255,11 @@ function Overview({ expos, onGo }) {
                 stroke="#7c3aed"
                 strokeWidth="3"
               />
-              {[[20,145],[110,115],[200,105],[290,112],[380,98],[470,45]].map(([cx, cy], i) => (
-                <circle key={i} cx={cx} cy={cy} r="5" fill="#7c3aed" />
-              ))}
+              {[[20, 145], [110, 115], [200, 105], [290, 112], [380, 98], [470, 45]].map(
+                ([cx, cy], i) => (
+                  <circle key={i} cx={cx} cy={cy} r="5" fill="#7c3aed" />
+                )
+              )}
             </svg>
             <div className="db-x">
               {["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => (
@@ -631,7 +636,7 @@ function MessagesView() {
         </span>
       </div>
 
-      <div className="db-two-col" style={{ gridTemplateColumns: "1.4fr 1fr" }}>
+      <div className="db-two-col db-message-layout">
         <div className="db-card">
           <div className="db-card-head">
             <h3>📥 Inbox</h3>
