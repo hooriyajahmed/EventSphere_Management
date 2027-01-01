@@ -3,13 +3,27 @@
 ========================================== */
 
 .nav-wrapper {
-  position: relative;
-  z-index: 1000;
+  position: sticky;
+  top: 0;
   width: 100%;
-  max-width: 100%;
+  z-index: 9999;
   background: #ffffff;
-  font-family: "Inter", "Segoe UI", sans-serif;
-  overflow-x: clip;
+}
+
+/* Main Navbar */
+.nav-main {
+ width: 100%;
+  background: #ffffff;
+  position: sticky;
+  top: 0px;
+  z-index: 9999;
+}
+
+/* Announcement Bar */
+.nav-topbar {
+  width: 100%;
+  position: relative;
+  z-index: 9999;
 }
 
 /* ---------- ANNOUNCEMENT BAR ---------- */
@@ -440,4 +454,73 @@
   .nav-menu {
     padding: 15px;
   }
+  /* STICKY NAVBAR */
+.nav-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  background: #ffffff;
+}
+
+/* Main Navigation */
+.nav-main {
+  width: 100%;
+  position: relative;
+  background: #ffffff;
+}
+
+/* Announcement Bar */
+.nav-topbar {
+  width: 100%;
+}
+
+/* Prevent horizontal overflow */
+body {
+  overflow-x: hidden;
+}
+
+/* =====================================
+   FINAL STICKY NAVBAR FIX
+===================================== */
+
+.nav-wrapper {
+  position: sticky !important;
+  position: -webkit-sticky !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 999999 !important;
+  background: #ffffff;
+}
+
+/* Main navigation */
+.nav-main {
+  position: relative !important;
+  top: auto !important;
+  width: 100%;
+  background: #ffffff;
+  z-index: 999999;
+}
+
+/* Announcement bar */
+.nav-topbar {
+  position: relative;
+  width: 100%;
+}
+
+/* Mobile dropdown */
+@media (max-width: 850px) {
+  .nav-wrapper {
+    position: sticky !important;
+    top: 0 !important;
+  }
+
+  .nav-menu {
+    z-index: 999999;
+  }
+}
+
+
 }

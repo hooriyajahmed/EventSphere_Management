@@ -22,6 +22,7 @@ button {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+  margin-top: 60px !important;
 }
 
 /* ================= TOP STRIP ================= */
@@ -476,4 +477,347 @@ button {
   .ev-hero h1 {
     font-size: 28px;
   }
+  /* ANALYTICS PAGE SPACING */
+.ev-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Analytics Hero */
+.ev-hero {
+  margin-bottom: 45px;
+}
+
+/* Statistics Cards */
+.ev-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+  margin-bottom: 45px;
+}
+
+/* Analytics Cards */
+.ev-analytics-card {
+  padding: 28px;
+  margin-bottom: 25px;
+  border-radius: 16px;
+}
+
+/* Analytics Grid */
+.ev-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+/* Analytics Headings */
+.ev-analytics-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ev-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ev-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .ev-stats-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ev-analytics-card {
+    padding: 18px;
+  }
+
+  .ev-analytics-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =================================
+   GLOBAL PAGE FIX
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.ev-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================
+   NAVBAR FIX
+================================= */
+
+.nav-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  flex-shrink: 0;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.ev-hero {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 85px 20px;
+  min-height: 280px;
+}
+
+/* =================================
+   ANALYTICS STATS
+================================= */
+
+.ev-stats-row {
+  width: 100%;
+  max-width: 1200px;
+  margin: 35px auto 40px;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ev-stat-box {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  margin: 0;
+}
+
+/* =================================
+   CHART SECTION
+================================= */
+
+.ev-container[style*="margin-bottom"] {
+  margin-top: 0;
+  margin-bottom: 35px !important;
+}
+
+.ev-analytics-card {
+  width: 100%;
+  min-width: 0;
+  padding: 25px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+/* =================================
+   ANALYTICS GRID
+================================= */
+
+.ev-analytics-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 45px;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* =================================
+   TABLE FIX
+================================= */
+
+.ev-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ev-table th,
+.ev-table td {
+  padding: 13px 10px;
+}
+
+/* =================================
+   FOOTER FIX
+================================= */
+
+.ft-wrapper {
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+  position: relative;
+  clear: both;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+  .ev-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .ev-analytics-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .ev-hero {
+    padding: 60px 15px;
+    min-height: 230px;
+  }
+
+  .ev-hero h1 {
+    font-size: 30px;
+  }
+
+  .ev-stats-row {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+    margin: 25px auto;
+    gap: 15px;
+  }
+
+  .ev-analytics-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+    margin-bottom: 30px;
+  }
+
+  .ev-analytics-card {
+    padding: 17px;
+    overflow-x: auto;
+  }
+
+  .ev-analytics-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ev-table {
+    min-width: 450px;
+  }
+
+  .ft-wrapper {
+    margin-top: 0;
+  }
+
+}
+
+/* ANALYTICS PAGE SPACING FIX */
+
+.analytics-page {
+  display: block;
+  width: 100%;
+  min-height: 70vh;
+  padding-bottom: 60px;
+}
+
+/* Hero */
+.analytics-page .ev-hero {
+  margin: 0;
+  padding: 90px 20px;
+}
+
+/* Stats */
+.analytics-page .ev-stats-row {
+  max-width: 1200px;
+  margin: 50px auto !important;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Chart */
+.analytics-chart-section {
+  max-width: 1200px;
+  margin: 0 auto 45px !important;
+  padding: 0 24px;
+}
+
+/* Analytics cards */
+.analytics-page .ev-analytics-grid {
+  max-width: 1200px;
+  margin: 0 auto 50px !important;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 25px;
+}
+
+/* Footer */
+.ft-wrapper {
+  width: 100%;
+  margin-top: 0 !important;
+  clear: both;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .analytics-page .ev-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-page .ev-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-page .ev-stats-row {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .analytics-page .ev-analytics-grid {
+    padding: 0 16px;
+  }
+
+  .analytics-page .ev-hero {
+    padding: 60px 16px;
+  }
+}
+
+
+
 }
