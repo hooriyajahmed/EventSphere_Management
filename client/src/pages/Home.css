@@ -12,7 +12,7 @@
 html, body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
@@ -20,7 +20,7 @@ html, body {
 #root {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #ffffff;
 }
 
@@ -31,7 +31,7 @@ html, body {
   background: #ffffff;
   color: #20152d;
   font-family: "Inter", "Segoe UI", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -50,160 +50,189 @@ img, svg, video {
    TOP ANNOUNCEMENT BAR
 ========================================= */
 .ev-top-bar {
-  background: linear-gradient(90deg, #7c3aed 0%, #db2777 100%);
-  padding: 8px 4%;
+  width: 100%;
+  background: linear-gradient(100deg, #5815c9, #9635df, #e0198b);
+  padding: 0 35px;
+  min-height: 34px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.5;
+  gap: 15px;
+  font-size: 13px;
+  font-weight: 650;
   color: #fff;
+  box-sizing: border-box;
 }
 
 .ev-top-bar a {
   color: #fff;
   text-decoration: underline;
-  font-weight: 700;
+  text-underline-offset: 3px;
+  font-weight: 750;
   white-space: nowrap;
 }
 
 /* =========================================
-   NAVBAR (FULL WIDTH, CENTER LINKS, CORNER LOGO)
+   HOME NAVBAR
 ========================================= */
 .ev-navbar {
   width: 100%;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 0 4%;
-  min-height: 72px;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid #f0eafa;
+  box-shadow: 0 7px 25px rgba(44, 16, 83, 0.055);
+  padding: 0 35px;
+  min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  border-bottom: 1px solid #ede9fe;
+  gap: 25px;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .ev-logo-container {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-shrink: 0;
+  min-width: max-content;
 }
 
 .ev-logo-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
+  width: 55px;
+  height: 55px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #a855f7, #e62591);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 18px;
+  font-weight: 850;
+  font-size: 24px;
   color: #fff;
+  box-shadow: 0 7px 18px rgba(190, 45, 177, 0.23);
+  flex-shrink: 0;
 }
 
 .ev-logo-text h2 {
-  font-size: 18px;
-  font-weight: 800;
-  color: #2e1065;
+  font-size: 23px;
+  font-weight: 850;
+  color: #321064;
   line-height: 1.2;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+  margin: 0;
 }
 
 .ev-logo-text p {
-  font-size: 10.5px;
-  color: #6b7280;
+  font-size: 12px;
+  color: #77738a;
   font-weight: 500;
+  white-space: nowrap;
+  margin: 0;
 }
 
 .ev-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
-  list-style: none;
-  flex-wrap: nowrap;
   justify-content: center;
+  gap: 7px;
+  list-style: none;
   margin: 0 auto;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ev-nav-links li {
+  flex-shrink: 0;
 }
 
 .ev-nav-links li a {
   text-decoration: none;
-  color: #4b5563;
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 20px;
-  transition: all 0.2s ease;
+  color: #50566a;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 12px 15px;
+  border-radius: 30px;
   white-space: nowrap;
   display: inline-block;
+  transition: all 0.25s ease;
 }
 
 .ev-nav-links li a:hover {
-  color: #7c3aed;
-  background: #f3e8ff;
+  background: #f7efff;
+  color: #842bc8;
 }
 
 .ev-nav-links li a.active {
-  background: linear-gradient(90deg, #a855f7, #db2777);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+  background: linear-gradient(110deg, #a855f7, #db2777);
+  color: #ffffff;
+  box-shadow: 0 6px 15px rgba(190, 45, 177, 0.2);
 }
 
 .ev-auth-buttons {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 16px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .ev-login-btn {
   text-decoration: none;
-  color: #4c1d95;
-  font-weight: 600;
-  font-size: 13.5px;
-  padding: 8px 12px;
+  color: #6324a9;
+  font-weight: 750;
+  font-size: 14px;
+  padding: 12px 15px;
   white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.ev-login-btn:hover {
+  color: #db2777;
+  transform: translateY(-2px);
 }
 
 .ev-register-btn {
   text-decoration: none;
-  background: linear-gradient(90deg, #a855f7, #db2777);
+  background: linear-gradient(110deg, #a855f7, #e11d78);
   color: #fff;
-  padding: 9px 18px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
+  min-width: 115px;
+  padding: 16px 23px;
+  border-radius: 13px;
+  font-weight: 750;
+  font-size: 14px;
+  text-align: center;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
-  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  box-shadow: 0 7px 18px rgba(219, 39, 119, 0.2);
+  transition: all 0.25s ease;
 }
 
 .ev-register-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 11px 24px rgba(219, 39, 119, 0.3);
 }
 
 .ev-menu-toggle {
   display: none;
-  background: #f3e8ff;
-  border: 1px solid #e9d5ff;
-  color: #7e22ce;
+  width: 45px;
+  height: 43px;
+  background: #faf5ff;
+  border: 1px solid #eee2fa;
+  color: #7125b7;
   font-size: 20px;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin-left: auto;
-  z-index: 60;
 }
 
 .ev-mobile-auth {
@@ -723,141 +752,304 @@ img, svg, video {
 }
 
 /* =========================================
-   FOOTER
+   FOOTER — FOOTER.CSS DESIGN (INTEGRATED)
 ========================================= */
-.ev-footer {
-  background: #120a2a;
-  color: #ffffff;
-  padding: 60px 0 0;
-  width: 100%;
+.ft-wrapper {
+  background: radial-gradient(circle at top right, #240755 0%, #160430 60%, #0f0224 100%);
+  color: #c4b5fd;
+  padding: 64px 0 0;
+  margin-top: 60px;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  position: relative;
+  overflow: hidden;
 }
 
-.ev-footer-grid {
+.ft-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+  opacity: 0.7;
+}
+
+.ft-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ft-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 40px;
-  padding-bottom: 40px;
-  text-align: left;
-  align-items: start;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 48px;
+  padding-bottom: 48px;
 }
 
-.ev-footer-brand .ev-logo-container {
+.ft-brand {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 12px;
+  cursor: pointer;
+  margin-bottom: 16px;
 }
 
-.ev-footer-brand .ev-logo-icon {
-  width: 42px;
-  height: 42px;
+.ft-logo-mark {
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #8a2be2, #ff1493);
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.4rem;
-  color: #fff;
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+  flex-shrink: 0;
 }
 
-.ev-footer-brand .ev-logo-text h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
+.ft-brand h3 {
+  font-size: 20px;
   color: #ffffff;
-  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
 }
 
-.ev-footer-brand .ev-logo-text p {
-  font-size: 0.7rem;
-  color: #cbd5e1;
-  font-weight: 500;
+.ft-brand p {
+  font-size: 11.5px;
+  color: #a78bfa;
+  letter-spacing: 0.5px;
 }
 
-.ev-footer-col h4 {
-  font-size: 16px;
+.ft-about-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a78bfa;
+  margin-bottom: 20px;
+  max-width: 300px;
+}
+
+.ft-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.ft-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  font-size: 14px;
   font-weight: 700;
-  margin-bottom: 18px;
-  color: #ffffff;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.ev-footer-col ul {
+.ft-social-btn:hover {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+}
+
+.ft-col h4 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.ft-col h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  border-radius: 2px;
+}
+
+.ft-col ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  text-align: left;
 }
 
-.ev-footer-col ul li {
+.ft-col ul li {
   margin-bottom: 12px;
-  font-size: 15px;
-  color: #cbd5e1;
-  text-align: left;
 }
 
-.ev-footer-col ul li a {
-  color: #cbd5e1;
+.ft-col ul li a {
+  color: #c4b5fd;
+  font-size: 13.5px;
   text-decoration: none;
-  transition: color 0.2s ease;
-  display: inline-block;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.ev-footer-col ul li a:hover {
-  color: #a855f7;
+.ft-col ul li a:hover {
+  color: #f9a8d4;
+  transform: translateX(4px);
 }
 
-.ev-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px 0;
-  text-align: center;
-  font-size: 14px;
-  color: #94a3b8;
+.ft-contact li {
+  color: #c4b5fd;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.ft-contact-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ft-bottom {
+  border-top: 1px solid rgba(196, 181, 253, 0.12);
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #a78bfa;
+}
+
+.ft-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-bottom-links button {
+  color: #a78bfa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: color 0.2s;
+}
+
+.ft-bottom-links button:hover {
+  color: #f9a8d4;
 }
 
 /* =========================================
-   RESPONSIVE — TABLET / MOBILE (960px)
+   RESPONSIVE
 ========================================= */
-@media (max-width: 960px) {
+@media (max-width: 1150px) {
   .ev-navbar {
-    min-height: 64px;
-    height: 64px;
-    padding: 0 4%;
-    flex-wrap: nowrap;
-    position: relative;
-  }
-
-  .ev-logo-container {
-    min-width: 0;
-    flex: 1;
+    padding: 0 22px;
+    gap: 12px;
   }
 
   .ev-logo-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
   }
 
   .ev-logo-text h2 {
-    font-size: 16px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 20px;
   }
 
   .ev-logo-text p {
-    font-size: 9.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 10.5px;
+  }
+
+  .ev-nav-links {
+    gap: 2px;
+  }
+
+  .ev-nav-links li a {
+    padding: 11px 10px;
+    font-size: 13px;
   }
 
   .ev-auth-buttons {
-    display: none;
+    gap: 5px;
+  }
+
+  .ev-login-btn {
+    font-size: 13px;
+    padding: 11px 10px;
+  }
+
+  .ev-register-btn {
+    min-width: 98px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 950px) {
+  .ft-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .ft-brand-col {
+    grid-column: span 2;
+  }
+  .ft-about-text {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 850px) {
+  .ev-navbar {
+    min-height: 74px;
+    height: 74px;
+    padding: 0 16px;
+    position: relative;
+  }
+
+  .ev-logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .ev-logo-text h2 {
+    font-size: 19px;
+  }
+
+  .ev-logo-text p {
+    font-size: 10px;
   }
 
   .ev-menu-toggle {
     display: flex;
+  }
+
+  .ev-auth-buttons {
+    display: none;
   }
 
   .ev-nav-links {
@@ -869,13 +1061,13 @@ img, svg, video {
     width: 100%;
     background: #ffffff;
     flex-direction: column;
-    align-items: center;
-    padding: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    border-top: 1px solid #ede9fe;
-    z-index: 55;
+    align-items: stretch;
+    padding: 18px;
+    gap: 5px;
+    border-top: 1px solid #f1eafa;
+    box-shadow: 0 18px 30px rgba(40, 12, 75, 0.12);
+    z-index: 999;
     margin: 0;
-    gap: 4px;
   }
 
   .ev-nav-links.open {
@@ -889,8 +1081,8 @@ img, svg, video {
   .ev-nav-links li a {
     display: block;
     width: 100%;
-    text-align: center;
-    padding: 12px;
+    text-align: left;
+    padding: 13px 16px;
     font-size: 14px;
     border-radius: 10px;
   }
@@ -902,8 +1094,24 @@ img, svg, video {
     gap: 12px;
     width: 100%;
     margin-top: 10px;
-    padding-top: 14px;
-    border-top: 1px solid #ede9fe;
+    padding-top: 15px;
+    border-top: 1px solid #f0eafa;
+  }
+
+  .ev-mobile-auth .ev-login-btn {
+    flex: 1;
+    text-align: center;
+    border: 1px solid #eadcf7;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .ev-mobile-auth .ev-register-btn {
+    flex: 1;
+    text-align: center;
+    border-radius: 10px;
+    padding: 12px;
+    min-width: unset;
   }
 
   .ev-services-grid,
@@ -920,23 +1128,9 @@ img, svg, video {
   .ev-stat-item:nth-child(2) {
     border-right: none;
   }
-
-  .ev-footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
-/* =========================================
-   RESPONSIVE — SMALL MOBILE (768px)
-========================================= */
 @media (max-width: 768px) {
-  .ev-top-bar {
-    padding: 8px 4%;
-    font-size: 11.5px;
-    justify-content: center;
-    text-align: center;
-  }
-
   .ev-hero {
     padding: 60px 0 70px;
     min-height: auto;
@@ -976,17 +1170,59 @@ img, svg, video {
   .ev-why-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .ev-footer-grid {
+@media (max-width: 560px) {
+  .ft-wrapper {
+    padding: 48px 0 0;
+  }
+  .ft-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+  .ft-brand-col {
+    grid-column: span 1;
+  }
+  .ft-bottom {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
   }
 }
 
-/* =========================================
-   RESPONSIVE — EXTRA SMALL (480px)
-========================================= */
 @media (max-width: 480px) {
+  .ev-top-bar {
+    justify-content: center;
+    text-align: center;
+    padding: 8px 4%;
+    font-size: 10px;
+  }
+
+  .ev-top-bar a {
+    display: none;
+  }
+
+  .ev-navbar {
+    min-height: 70px;
+    height: 70px;
+  }
+
+  .ev-logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+    border-radius: 11px;
+  }
+
+  .ev-logo-text h2 {
+    font-size: 17px;
+  }
+
+  .ev-logo-text p {
+    font-size: 9px;
+  }
+
   .ev-hero {
     padding: 50px 0 60px;
   }

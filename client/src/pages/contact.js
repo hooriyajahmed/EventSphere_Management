@@ -26,7 +26,7 @@ function Contact({ onNavigate }) {
   return (
     <div className="ev-page">
       {/* ================= NAVBAR COMPONENT ================= */}
-      <Navbar onNavigate={onNavigate} activePage="contact" />
+     <Navbar/>
 
       {/* ================= HERO WITH BACKGROUND IMAGE ================= */}
       <section className="ev-hero">
@@ -34,7 +34,7 @@ function Contact({ onNavigate }) {
         <div className="ev-hero-overlay"></div>
 
         <div className="ev-container ev-hero-inner">
-          <span className="ev-eyebrow">GET IN TOUCH</span>
+          <span className="ev-eyebrow">✨ GET IN TOUCH</span>
           <h1>
             Contact <em>Us</em>
           </h1>

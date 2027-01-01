@@ -70,9 +70,9 @@ function Schedule({ onNavigate }) {
         <div className="ev-hero-overlay"></div>
 
         <div className="ev-container ev-hero-inner">
-          <span className="ev-eyebrow">EVENT TIMELINE</span>
+          <span className="ev-eyebrow">✨ EVENT TIMELINE</span>
           <h1>
-            Event <em>Schedule</em>
+             Event <em>Schedule</em>
           </h1>
           <p className="ev-hero-sub">
             Plan your day with keynotes, panels, workshops and networking sessions.

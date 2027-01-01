@@ -78,7 +78,7 @@ function Exhibitors({ onNavigate }) {
         <div className="ev-hero-overlay"></div>
 
         <div className="ev-container ev-hero-inner">
-          <span className="ev-eyebrow">EXHIBITOR DIRECTORY</span>
+          <span className="ev-eyebrow">✨ EXHIBITOR DIRECTORY</span>
           <h1>
             Meet Our <em>Exhibitors</em>
           </h1>

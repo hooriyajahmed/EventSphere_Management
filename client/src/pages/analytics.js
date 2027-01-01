@@ -29,7 +29,7 @@ function Analytics({ onNavigate }) {
   return (
     <div className="ev-page">
       {/* ================= NAVBAR COMPONENT ================= */}
-      <Navbar onNavigate={onNavigate} activePage="analytics" />
+        <Navbar/>
 
       {/* ================= HERO WITH BACKGROUND IMAGE ================= */}
       <section className="ev-hero">
@@ -37,7 +37,7 @@ function Analytics({ onNavigate }) {
         <div className="ev-hero-overlay"></div>
 
         <div className="ev-container ev-hero-inner">
-          <span className="ev-eyebrow">REAL-TIME INSIGHTS</span>
+          <span className="ev-eyebrow">✨ REAL-TIME INSIGHTS</span>
           <h1>
             Event <em>Analytics</em>
           </h1>
