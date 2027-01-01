@@ -1,5 +1,58 @@
+
 const Exhibitor = require("../../models/Exhibitor");
 
+// ---------- EXHIBITOR REGISTER ----------
+const registerExhibitor = async (req, res) => {
+    try {
+        const {
+            user,
+            companyName,
+            email,
+            phone,
+            description,
+            products,
+            logo
+        } = req.body;
+
+        if (!user || !companyName || !email || !phone) {
+            return res.status(400).json({
+                message: "User, companyName, email and phone are required"
+            });
+        }
+
+        const existingExhibitor = await Exhibitor.findOne({
+            $or: [{ user }, { email }]
+        });
+
+        if (existingExhibitor) {
+            return res.status(400).json({
+                message: "Exhibitor already registered"
+            });
+        }
+
+        const data = await Exhibitor.create({
+            user,
+            companyName,
+            email,
+            phone,
+            description,
+            products,
+            logo
+        });
+
+        res.status(201).json({
+            message: "Exhibitor Registered Successfully",
+            data
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+// ---------- CREATE EXHIBITOR ----------
 const createExhibitor = async (req, res) => {
     try {
         const data = await Exhibitor.create(req.body);
@@ -80,7 +133,12 @@ const updateMyExhibitor = async (req, res) => {
 };
 
 module.exports = {
-    createExhibitor, getAllExhibitors, getSingleExhibitor,
-    updateExhibitor, deleteExhibitor,
-    getMyExhibitor, updateMyExhibitor
+    registerExhibitor,
+    createExhibitor,
+    getAllExhibitors,
+    getSingleExhibitor,
+    updateExhibitor,
+    deleteExhibitor,
+    getMyExhibitor,
+    updateMyExhibitor
 };
